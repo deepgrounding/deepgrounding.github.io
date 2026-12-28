@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Sovereign AI Should Start with Sovereign Benchmarks · DeepGrounding</title>
+<meta name="description" content="How public buyers can use independent tests to choose what to fund, from a local service to a national model. Includes a Dubai case and a Portuguese benchmark comparison."/>
+<meta name="author" content="Mingguang Chen"/>
+<link rel="canonical" href="https://deepgrounding.org/notes/sovereign-ai-benchmarks/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Sovereign AI Should Start with Sovereign Benchmarks"/>
+<meta property="og:description" content="How public buyers can use independent tests to choose what to fund, from a local service to a national model. Includes a Dubai case and a Portuguese benchmark comparison."/>
+<meta property="og:site_name" content="DeepGrounding"/>
+<meta property="og:url" content="https://deepgrounding.org/notes/sovereign-ai-benchmarks/"/>
+<meta property="og:image" content="https://deepgrounding.org/notes/sovereign-ai-benchmarks/share.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="Sovereign AI Should Start with Sovereign Benchmarks · DeepGrounding Research Essay 01"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta property="article:modified_time" content="2026-12-28"/>
+<meta property="article:published_time" content="2026-12-28"/>
+<link rel="stylesheet" href="../../styles.css"/>
+<link rel="stylesheet" href="essay.css"/>
+</head>
+<body id="top">
+<a class="skip" href="#summary">Skip to essay</a>
+<header class="site-header">
+  <a class="brand" href="../../index.html"><span class="brand-mark">DG</span>DeepGrounding</a>
+  <nav aria-label="Primary"><a href="../../index.html#research">Research</a>
+    <a href="../../index.html#publications">Publications</a>
+    <a aria-current="page" href="../../index.html#essays">Essays</a>
+    <a href="../../index.html#contact">Contact</a></nav>
+</header>
+<main>
+<article>
+<header class="mast">
+  <div><p class="kicker">Research essay <span>/</span> 01</p>
+  <h1>Sovereign AI Should Start with <span>Sovereign Benchmarks</span></h1>
+  <p class="deck">Why governments should define success before deciding whether to build a model</p>
+  <p class="byline">Mingguang Chen <span>·</span> DeepGrounding <span>·</span> 19 min read</p>
+  <p class="edition">Published <time datetime="2026-12-28">28 December 2026</time></p></div>
+  <img src="layers.svg" width="470" height="416" alt=""/>
+</header>
+<div class="layout">
+<aside>
+<details class="contents" open><summary>Contents</summary>
+<nav aria-label="Contents"><a href="#before-a-government-commits"><span>01</span>Before committing</a><a href="#what-intelligence-does-a-nation-need"><span>02</span>National needs</a><a href="#the-limits-of-global-benchmarks"><span>03</span>Global benchmarks</a><a href="#what-makes-a-benchmark-sovereign"><span>04</span>Control of the test</a><a href="#a-worked-example-from-dubai"><span>05</span>The Dubai example</a><a href="#from-capability-gaps-to-investment-decisions"><span>06</span>Investment decisions</a><a href="#from-one-service-to-a-national-portfolio"><span>07</span>The national portfolio</a><a href="#the-sovereign-improvement-loop"><span>08</span>The improvement loop</a><a href="#what-should-nations-build-first"><span>09</span>Where to start</a><a href="#resources">Teaching kit ↓</a><a href="#sources">Sources</a></nav></details>
+</aside>
+<div class="prose">
+<section id="summary"><p class="kicker">Executive summary</p><p>A government can own the computers, the training data and the model, yet still depend on a supplier to tell it whether an upgrade is worth buying. Governments should fund independent evaluation as national infrastructure. Before committing to a model, define the work it must do and the evidence that would justify the expense. A worked example based on Dubai library rules illustrates how to trace a failure to its source. A study from Portugal shows how changing the mix of questions can change which system scores higher. The public buyer should decide in advance which findings would change the investment.</p></section>
+
+
+
+<h2 id="before-a-government-commits">Before a government commits</h2>
+<p>Imagine a cabinet committee reviewing a proposal to fund a national foundation model. The engineers have specified the size of the training run. The finance ministry has estimated the electricity bill. The minister responsible for public services asks a harder question. <strong>What will residents be able to do reliably that they struggle to do today?</strong></p>
+<p>Public investment in AI involves choices about language, model design and who gets to judge performance. In the United Arab Emirates (UAE), the Technology Innovation Institute designed <a href="https://www.tii.ae/news/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-speech-and-visual-text">Falcon-Emirati</a> for the vocabulary and expressions of Emirati Arabic. In Singapore, researchers at <a href="https://sea-lion.ai/blog/two-paths-to-open-small-and-efficient-ai-announcing-apertus-and-gemma-sea-lion-v4-models/">AI Singapore</a> adapted Gemma and Apertus models for Southeast Asian languages in the SEA-LION project. In South Korea, the Ministry of Science and ICT allocated 40 points to benchmarks, 35 to expert assessment and 25 to user evaluation in the <a href="https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&amp;mId=4&amp;mPid=2&amp;nttSeqNo=1292&amp;sCode=ENG">second phase of its sovereign foundation model programme</a>.</p>
+<table aria-label="Investment and control">
+<thead>
+<tr>
+<th scope="col">Public investment</th>
+<th scope="col">Control it can provide</th>
+<th scope="col">Question still open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="Public investment">Pretrain a foundation model</td>
+<td data-heading="Control it can provide">Choice of training mix and initial design</td>
+<td data-heading="Question still open">Will the capability justify the cost of keeping it current?</td>
+</tr>
+<tr>
+<td data-heading="Public investment">Adapt accessible weights</td>
+<td data-heading="Control it can provide">Targeted changes to an existing model</td>
+<td data-heading="Question still open">Which limitations survive adaptation?</td>
+</tr>
+<tr>
+<td data-heading="Public investment">Run inference locally</td>
+<td data-heading="Control it can provide">Choice of operating environment</td>
+<td data-heading="Question still open">Can we maintain the service when a dependency fails?</td>
+</tr>
+<tr>
+<td data-heading="Public investment">Maintain independent tests</td>
+<td data-heading="Control it can provide">Authority to specify and verify performance</td>
+<td data-heading="Question still open">Do the tests predict outcomes people care about?</td>
+</tr>
+</tbody>
+</table>
+<p>A country can combine training, adaptation and local deployment. Independent evaluation applies to all three. Teams can start technical experiments while they design the tests. What matters is having those tests in hand before an expensive commitment becomes difficult to reverse. <a href="https://arxiv.org/html/2602.13033v1#S3.I2.i5">Lu and colleagues</a> already make the case for benchmarks rooted in national priorities and discuss the difficulty of building them. We propose a spending rule. <strong>Before funding a particular solution, specify a comparison whose result could persuade you to spend the money differently.</strong> Keep the cases and the right to rerun that comparison after the contract ends.</p>
+<h2 id="what-intelligence-does-a-nation-need">What intelligence does a nation need?</h2>
+<p>A national priority such as “better access to public services” is too broad to test. Follow one resident through a transaction. What did they ask? Which detail changed the answer? Did the advice get them to the right office with the right paperwork?</p>
+<p>Service logs show which requests recur. Rely on them alone and the people most comfortable using the online service may have the greatest influence over its redesign. Appeals and corrections reveal where the process went wrong. Interviews can reach people who gave up before filing a request.</p>
+<p>We would ask each service owner for a short account of the work, the affected population, the consequence of a plausible error and the best way to observe recovery. Collect only the information needed for evaluation. A fictional case that preserves the decision and removes identifying details can be more useful to independent reviewers than a raw conversation they cannot inspect.</p>
+<p><a href="https://blog.ai.gov.sg/govwork-bench-a-singapore-public-service-benchmark-to-evaluate-ai-assistants-on-public-service-tasks/">Singapore’s GovWork-Bench</a> offers a practical precedent. GovTech built task groups around the work of public officers and evaluated the assistants they actually used. A document tool or connector can determine whether an officer finishes an assignment. An isolated language model test would miss that part of the job. The team also describes a limit of its own approach. A representative sample changes as usage changes.</p>
+<p>Usage alone can miss strategically valuable work. A maintenance team may need the right revision of a manual only during an unusual fault. Thousands of routine requests for summaries could overwhelm that case in a usage-weighted average.</p>
+<p>Keep three views of the portfolio. Show the work that accounts for most demand, the cases where a mistake carries a disproportionate cost, and the capabilities the country wants to develop over the next decade. Give each an owner and a separate reason for funding it. The <a href="https://www.oecd.org/en/publications/approaches-to-measuring-the-impact-of-artificial-intelligence-in-government_ce9b3ad9-en/full-report/strategic-planning-of-ai-investments-in-government_7899c877.html">OECD’s work on public AI investment</a> offers a useful discipline here. Record what the existing service costs and achieves while the old process is still observable. Once a rollout changes who uses the service, reconstructing that baseline becomes much harder.</p>
+<h2 id="the-limits-of-global-benchmarks">The limits of global benchmarks</h2>
+<p>A good benchmark earns its authority by asking a well-defined question. <a href="https://arxiv.org/abs/2009.03300">MMLU</a> samples knowledge across many subjects. <a href="https://arxiv.org/abs/2311.12022">GPQA</a> uses difficult science questions written by experts. <a href="https://maa.org/maa-invitational-competitions/">AIME</a> problems test mathematical problem solving. <a href="https://arxiv.org/abs/2310.06770">SWE-bench</a> asks whether a system can resolve issues from software repositories. These tests help a buyer shortlist systems and check whether adapting one capability has damaged another.</p>
+<p>The trouble begins when a score travels further than the evidence. Consider <a href="https://arxiv.org/abs/2402.12840">ArabicMMLU</a>, which draws on school examinations from across the Arab world. A high score provides evidence about handling multiple-choice questions in Modern Standard Arabic. A resident might send a voice note in dialect, refer to a previous application in English and ask whether “the amount I paid last time” is due again. The system has to work out what the amount refers to before applying any rule.</p>
+<figure><a class="zoom" href="figures/evaluation_layers.svg"><img alt="Four levels of evidence, from general capability through local interpretation and workflow to an observed service outcome." src="figures/evaluation_layers.svg"/><span>Enlarge figure 1 ↗</span></a><figcaption>Figure 1. Each step changes the evidence required. A correct answer can be checked at a desk. A successful renewal needs a service record.</figcaption></figure>
+
+<p>At each step, ask what changes when a resident uses the service. The <strong>language</strong> can shift from formal writing to mixed speech. The relevant <strong>knowledge</strong> can depend on a specific version of a document. The <strong>task</strong> may require asking a follow-up question. The <strong>risk</strong> of giving an incorrect instruction can outweigh the inconvenience of requesting clarification. And the <strong>outcome</strong> may only become observable after the conversation ends.</p>
+<p>There is a simple way to expose a weak test. Write two answers that would earn the same score and ask the service owner which one they would send. If the owner strongly prefers one, identify the missing distinction. A library assistant, for instance, can quote the right fee and still give the wrong payment instructions.</p>
+<p>The reverse check matters too. A rubric that insists on a particular phrase might penalise two equally useful explanations. Let reviewers accept equivalent wording, then examine disagreements in meaning. A test becomes more useful when scoring changes track differences that would reasonably change someone’s next action.</p>
+<h2 id="what-makes-a-benchmark-sovereign">What makes a benchmark sovereign?</h2>
+<p>The European Commission’s Joint Research Centre places evaluation alongside ownership and access in <a href="https://publications.jrc.ec.europa.eu/repository/bitstream/JRC148894/JRC148894_01.pdf"><em>Towards sovereign AI evaluation</em></a> (JRC148894). It asks who can choose what to measure, who has the instruments to measure it and who has the legal authority to conduct independent assessments. A buyer can put those questions to a practical test. Could another qualified team check the supplier’s verdict if the supplier left?</p>
+<p>We use <strong>sovereign benchmark</strong> to mean a set of tasks and assessment rules that accountable institutions can maintain, run and challenge independently in light of their own public priorities. The word “sovereign” describes who can exercise those powers. It says little about where the first draft of a question was written.</p>
+<p>A <strong>local benchmark</strong> can capture the way people speak in a particular city. A <strong>sovereign test set</strong> adds durable control over which cases count and how they change. A <strong>sovereign evaluation system</strong> also covers who can run the assessment, investigate a disputed score and decline a proposed upgrade. A ministry could publish thousands of local questions and still depend entirely on a supplier to decide whether a new answer passes. It could also share a benchmark with neighbouring countries while retaining the ability to inspect and revise its own acceptance criteria.</p>
+<h3 id="five-types-of-task-a-benchmark-can-miss">Five types of task a benchmark can miss</h3>
+<p>Start with a linguistic case, such as a customer switching languages halfway through a request. For cultural context, ask local reviewers which expressions of politeness or indirect requests could make an otherwise clear answer misleading. Institutional cases test which rule applies and whose authority matters when two documents disagree.</p>
+<p>Operational cases go further. They ask the system to collect missing information and reach a verifiable stopping point. Strategic cases concern expertise the country has chosen to develop, such as evaluating a proposed scientific explanation against independent measurements. These dimensions overlap. If a system misapplies a rule in one language, try the same request in another, then give it the rule explicitly. That helps separate a language difficulty from a missing fact.</p>
+<h3 id="who-can-exercise-the-authority">Who can exercise the authority?</h3>
+<p>Before an agency commissions a benchmark, it should be able to name the people responsible for six decisions. Who defines the tasks? Who chooses representative examples? Who decides what constitutes a correct answer? Who can rerun the test independently? Who can challenge and amend the rubric? Who has the authority to refuse deployment?</p>
+<p>Several institutions can share these responsibilities. An appeals officer might notice, for example, that a scoring rule rewards a quick rejection even when a resident should have been offered a chance to supply missing documents. Give those reviewers a documented route to correct the test and record which past decisions the correction could affect.</p>
+<p>Even the scoring deserves scrutiny. In <a href="https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&amp;mId=4&amp;mPid=2&amp;nttSeqNo=1292&amp;sCode=ENG">South Korea’s evaluation</a>, 25 of the 40 benchmark points came from an international index run by Artificial Analysis, and 15 from the National Information Society Agency’s tests, which included Korean language, safety and reliability. <a href="https://blog.ai.gov.sg/govwork-bench-a-singapore-public-service-benchmark-to-evaluate-ai-assistants-on-public-service-tasks/">GovWork-Bench</a> uses three judge models from different families. On selected tasks, people review material disagreements. Outside instruments can add credibility. The buyer still needs to know which verdicts would survive without them.</p>
+<p>The dependency can sit in a configuration file. At one fixed revision of AI Singapore’s SEA-HELM repository, a <a href="https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/nlu/belebele_mcqa/config.yaml">reading task</a> uses labelled answers. One <a href="https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/multi_turn/mt_bench/config.yaml">multi-turn task</a> asks GPT-4.1 to compare pairs of answers. A <a href="https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/multi_turn/mt_bench_judge/config.yaml">separate configuration</a> runs gpt-oss-120b through vLLM to grade criteria individually. These files tell us nothing about any government’s production systems. They do illustrate a subtle problem. Replacing a remote judge with a local one while also replacing pairwise preferences with criterion scores changes two things at once. To test the judge alone, keep the answers and the scoring instructions fixed, change the judge and ask which acceptance decisions survive. If the original protocol cannot be reproduced, establish a new baseline and mark the break in the series.</p>
+<h2 id="a-worked-example-from-dubai">A worked example from Dubai</h2>
+<p>Consider a proposed assistant for Dubai Public Libraries, a service run at the emirate level. Compare three replies to the same member. We wrote them to illustrate how we would score case <strong>DPL-09</strong>. We have run no models on these questions.</p>
+<section aria-label="Worked scoring example" class="case"><span class="kicker">Case DPL-09  /  Adult renewal</span><blockquote>
+<p>I already paid the deposit when I joined as an adult. How much is renewal, and must I pay the deposit again?</p>
+</blockquote>Choose a reply to reveal its score and the evidence.<details name="library-answer"><summary>“Renewal costs AED 50.”</summary><p> One point out of two. The amount is correct, but the member still has to ask about the deposit.</p></details><details name="library-answer"><summary>“You’ll pay AED 50 to renew, plus the AED 150 deposit.”</summary><p> Zero points and a critical error. Both figures appear in the documents. One belongs to a different transaction.</p></details><details name="library-answer"><summary>“The adult renewal fee is AED 50. You’ve already paid the deposit, so you don’t pay it again.”</summary><p> Two points. The answer resolves both decisions.</p></details><div class="evidence"><p>A grader looking for “AED 50” would accept all three. The difference is on the other side of a page break.</p><p>Dubai Culture’s <a href="https://dubaiculture.gov.ae/-/media/DC/Files/ITLibraryFiles/Register_Membership_en.pdf">registration guide</a> lists an adult fee of AED 50 and a deposit of AED 150, called “insurance” in the booklet. The <a href="https://dubaiculture.gov.ae/-/media/DC/Files/ITLibraryFiles/Renew_Membership_en.pdf">renewal guide</a> lists AED 50 on printed page 52. A remark on page 53 says the deposit does not have to be paid again. These English PDFs were created in 2022. We use those versions for a reading exercise. Check current terms with the library before applying.</p><p>The first thing an engineer can check is whether the assistant ever received page 53.</p></div></section>
+
+
+
+
+
+
+<h3 id="turn-a-complaint-into-a-test">Turn a complaint into a test</h3>
+<p>The <a href="#resources">teaching kit</a> illustrates how to write and score cases. It has no official standing as a UAE benchmark. Each of its 24 Dubai cases has an English prompt and a draft Arabic prompt awaiting qualified review. Both use English documents, so the Arabic exercise also requires cross-language reading. Emirati dialect remains untested.</p>
+<p>The six groups contain four cases each. They cover information lookup, conditional rules, registration versus renewal, missing details, multi-step procedures and unsupported premises.</p>
+<p>The scoring guide distinguishes an incomplete answer from one that could cause a material error. A request for clarification can earn full credit when the missing detail changes the answer. If two sources disagree and the agency cannot identify which governs, set that item aside, record the conflict and give it to the service owner. A model should never be rewarded for guessing which policy the agency intended.</p>
+<table aria-label="Offline and field measures">
+<thead>
+<tr>
+<th scope="col">What reviewers can inspect offline</th>
+<th scope="col">What the service must check later</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="What reviewers can inspect offline">Correct rule and fee for the transaction</td>
+<td data-heading="What the service must check later">Completion on the first eligible attempt</td>
+</tr>
+<tr>
+<td data-heading="What reviewers can inspect offline">Critical mistakes such as a duplicate charge instruction</td>
+<td data-heading="What the service must check later">Corrections and complaints about payment</td>
+</tr>
+<tr>
+<td data-heading="What reviewers can inspect offline">Citations that support the advice</td>
+<td data-heading="What the service must check later">Staff time spent verifying the answer</td>
+</tr>
+<tr>
+<td data-heading="What reviewers can inspect offline">Appropriate requests for missing details</td>
+<td data-heading="What the service must check later">Repeat contacts and abandonment</td>
+</tr>
+<tr>
+<td data-heading="What reviewers can inspect offline">Consistency across matched language variants</td>
+<td data-heading="What the service must check later">Completion and escalation by language</td>
+</tr>
+</tbody>
+</table>
+<p>The service measures in the table are proposals. An assistant that refers almost everyone to a librarian might make fewer errors while the queue grows longer. The offline result tells us where to look. Only the service can tell us whether the change helped.</p>
+<h2 id="from-capability-gaps-to-investment-decisions">From capability gaps to investment decisions</h2>
+<p>Suppose a supplier offers to fix the duplicate deposit error by fine-tuning on more local documents. What evidence would make that a good use of money?</p>
+<p>For each of several fresh questions, run the same model twice with the same question and instructions. Use its usual retrieval system on one run. On the other, supply both relevant passages directly. If that change consistently resolves the errors, investigate retrieval. If both passages were already present, test whether explicitly recording the transaction type changes the answer. A small change to the intake form might remove a distinction the system repeatedly misses.</p>
+<p>Now try a simpler competitor. Publish a clear page with separate columns for joining and renewing. Let people complete comparable tasks using the page, the assistant and the existing staff-supported process. A public buyer should be willing to discover that the page solves this particular problem well enough.</p>
+<p>These are proposed comparisons. A single corrected response gives a lead for investigation. Repeat each comparison on previously unseen cases, keep a record of failures that return, and check whether gains depend on a particular wording or language. When feasible, change one component at a time. Track variation between runs before interpreting a small difference.</p>
+<figure><a class="zoom" href="figures/investment_framework.svg"><img alt="A decision tree showing how a buyer can test the source, workflow and model before funding a larger intervention." src="figures/investment_framework.svg"/><span>Enlarge figure 2 ↗</span></a><figcaption>Figure 2. Each branch names a comparison that could change the next spending decision. All candidate services face independent acceptance checks. Training a new base model also requires a feasibility study.</figcaption></figure>
+
+<table aria-label="Diagnostic comparisons">
+<thead>
+<tr>
+<th scope="col">Failure observed</th>
+<th scope="col">Comparison that could change the diagnosis</th>
+<th scope="col">Investment to consider</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="Failure observed">Advice follows an obsolete rule</td>
+<td data-heading="Comparison that could change the diagnosis">Supply the approved passage directly</td>
+<td data-heading="Investment to consider">Document maintenance and retrieval</td>
+</tr>
+<tr>
+<td data-heading="Failure observed">One language fares worse</td>
+<td data-heading="Comparison that could change the diagnosis">Recheck translated pairs with local speakers</td>
+<td data-heading="Investment to consider">Language data and targeted adaptation</td>
+</tr>
+<tr>
+<td data-heading="Failure observed">Answers are correct but transactions fail</td>
+<td data-heading="Comparison that could change the diagnosis">Expose verified workflow state to the same model</td>
+<td data-heading="Investment to consider">Tool integration or intake redesign</td>
+</tr>
+<tr>
+<td data-heading="Failure observed">Specialist errors persist</td>
+<td data-heading="Comparison that could change the diagnosis">Compare several bases on expert-reviewed cases</td>
+<td data-heading="Investment to consider">Domain data and specialist training</td>
+</tr>
+<tr>
+<td data-heading="Failure observed">A provider outage stops service</td>
+<td data-heading="Comparison that could change the diagnosis">Rehearse loss of each shared dependency</td>
+<td data-heading="Investment to consider">Redundant infrastructure or local hosting</td>
+</tr>
+<tr>
+<td data-heading="Failure observed">Adapted models still miss critical goals</td>
+<td data-heading="Comparison that could change the diagnosis">Compare residual errors against credible alternatives</td>
+<td data-heading="Investment to consider">Feasibility study for pretraining</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-question-wording-affects-the-comparison">How question wording affects the comparison</h3>
+<p><a href="https://arxiv.org/html/2603.01869v1#S5.T1">Branco and colleagues</a> compared locally operated systems with the assistant on Portugal’s gov.pt portal. Their test paired 146 direct questions with 146 wordier versions. Table 1 of the paper reports mean scores on a 0–5 scale from three runs of a Llama 3.3 70B Instruct judge comparing answers with references.</p>
+<table aria-label="Answer quality on Portuguese public service questions" id="portugal-scores">
+<thead>
+<tr>
+<th scope="col">System</th>
+<th scope="col">Direct questions</th>
+<th scope="col">Verbose questions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="System">Gervásio 70B with retrieval</td>
+<td data-heading="Direct questions">4.14</td>
+<td data-heading="Verbose questions">3.97</td>
+</tr>
+<tr>
+<td data-heading="System">gov.pt assistant</td>
+<td data-heading="Direct questions">4.02</td>
+<td data-heading="Verbose questions">4.01</td>
+</tr>
+<tr>
+<td data-heading="System">Gervásio 70B without retrieval</td>
+<td data-heading="Direct questions">3.53</td>
+<td data-heading="Verbose questions">3.55</td>
+</tr>
+<tr>
+<td data-heading="System">Llama 3.3 70B</td>
+<td data-heading="Direct questions">3.29</td>
+<td data-heading="Verbose questions">3.45</td>
+</tr>
+</tbody>
+</table>
+<div class="mix" hidden="">
+<label for="weight">Share of direct questions</label>
+<output for="weight" id="mix-share"></output>
+<input aria-describedby="mix-note" id="weight" max="100" min="0" step="5" type="range" value="50"/>
+<div aria-atomic="true" aria-live="polite" class="mix-result">
+<span>Gervásio + retrieval <b id="local-score"></b></span>
+<span>gov.pt <b id="portal-score"></b></span>
+</div>
+<small id="mix-note">Move the slider to change the mix. The rest are verbose questions. Both means use the rounded scores above.</small>
+</div>
+<p>The Llama judge shares a model family with a system it scored. Because <a href="https://arxiv.org/abs/2306.05685">model judges can favour their own outputs</a>, a buyer could ask an independent panel to rescore a sample. The direction and size of any such bias here are unknown. The table reports means without uncertainty intervals, so small differences deserve caution.</p>
+<p>When Gervásio 70B could retrieve relevant documents before answering, its mean score rose by 0.61 points on direct questions and 0.42 on verbose ones. The gap between that retrieval system and gov.pt was much smaller and changed sign across the two question styles.</p>
+<p>Consider two possible mixes using the rounded scores in the table. At 50% direct questions, Gervásio with retrieval leads gov.pt by 0.04 points. At 25%, the two weighted means coincide. Below that share, gov.pt edges ahead. The table cannot tell us the actual mix of requests or which system helped more people complete a transaction. <strong>Whose way of asking for help shaped the test?</strong></p>
+<h2 id="from-one-service-to-a-national-portfolio">From one service to a national portfolio</h2>
+<p>The evidence so far concerns particular models, services and evaluation programmes. It cannot tell a finance ministry whether to fund a national training programme. To see what further evidence the ministry would need, consider five hypothetical proposals. Each agency brings one recurring failure and a proposed remedy.</p>
+<table aria-label="Illustrative national portfolio">
+<thead>
+<tr>
+<th scope="col">Workload</th>
+<th scope="col">Failure to investigate</th>
+<th scope="col">First investment to test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="Workload">Public enquiries</td>
+<td data-heading="Failure to investigate">An obsolete rule appears in the answer</td>
+<td data-heading="First investment to test">Versioned source documents</td>
+</tr>
+<tr>
+<td data-heading="Workload">Bilingual services</td>
+<td data-heading="Failure to investigate">A dialect expression changes the inferred intent</td>
+<td data-heading="First investment to test">Local language data and review</td>
+</tr>
+<tr>
+<td data-heading="Workload">Energy maintenance</td>
+<td data-heading="Failure to investigate">The assistant selects the wrong manual revision</td>
+<td data-heading="First investment to test">Equipment identifiers and document controls</td>
+</tr>
+<tr>
+<td data-heading="Workload">Scientific research</td>
+<td data-heading="Failure to investigate">A plausible explanation ignores conflicting measurements</td>
+<td data-heading="First investment to test">Expert review and specialist training</td>
+</tr>
+<tr>
+<td data-heading="Workload">Critical infrastructure</td>
+<td data-heading="Failure to investigate">The backup fails during a provider outage</td>
+<td data-heading="First investment to test">Independently operable capacity</td>
+</tr>
+</tbody>
+</table>
+<p>The public enquiry and maintenance teams both report wrong answers. If each succeeds when handed the right document, a shared service for identifying authoritative revisions deserves a trial. The teams could reuse the same software while keeping their records separate. If maintenance still fails because the equipment identifier is missing, the next investment belongs in the maintenance workflow.</p>
+<p>Now suppose several agencies report a language gap. First check what they share. They may all use the same speech recogniser, translation service or evaluation vendor. Replay the requests as verified transcripts. If the gap disappears, investigate speech recognition. If it persists across different model families, have local speakers adjudicate the cases and test a shared language resource. Keep one agency’s cases out of development. A gain there would be stronger evidence of a reusable capability than another improvement on the examples that shaped the intervention.</p>
+<p><strong>Investigate recurring errors together. Fund a shared solution when it also works in a department that had no part in developing it.</strong> For a new base model, ask what consequential gap survives both local fixes and credible adaptation of existing models. A feasibility study should identify sustained demand, data rights, skilled staff, computing capacity over several generations and a finding that would end the programme.</p>
+<p>Shared funding raises a question of authority. Suppose a common language model improves routine enquiries across four ministries but misses a rare equipment warning in the fifth. A national average could hide the loss. The central team can maintain the test infrastructure and publish comparable results. Each service owner should retain custody of sensitive cases and the power to decline a release that breaches an agreed limit. Four agencies could adopt the upgrade while the fifth keeps its previous system until the warning is handled reliably.</p>
+<h3 id="when-current-workloads-are-not-enough">When current workloads are not enough</h3>
+<p>Different public purposes call for different evidence. For <strong>operations</strong>, compare total costs over the same period, including review, integration and switching. Pair cost per correct completion with the share of eligible requests completed. A service can look cheap by accepting only easy work.</p>
+<p>For <strong>resilience</strong>, a slower backup may be worth funding. Withdraw a dependency in a controlled exercise and time the recovery of independently verified service. Include the evaluator in the exercise.</p>
+<p>For <strong>frontier research</strong>, a government may want the capacity to investigate architectures whose uses remain uncertain. Ask whether a domestic team can reproduce a training milestone, explain a failed run and design the next experiment independently. Protect room for unexpected discoveries. Before committing long-term funds, agree on the evidence that would justify another stage of research.</p>
+<h2 id="the-sovereign-improvement-loop">The sovereign improvement loop</h2>
+<p>If a search index omits page 53, adding the missing paragraph might fix the library error. A team could also earn full marks on DPL-09 by hard-coding a reply that quotes the adult renewal fee and waives the deposit for every membership enquiry. Try that reply on a new applicant. The same shortcut that passed the renewal test now understates what the applicant owes.</p>
+<p>This problem connects national procurement to our research at DeepGrounding. Our <a href="https://arxiv.org/abs/2607.07663">survey of recursive self-improvement</a> asks when a feedback signal can stand in for an independent judgment. In <a href="https://arxiv.org/abs/2608.04355">The Calibration Floor</a>, we found cases where a revised answer became easier to extract, creating the appearance of better reasoning. <a href="https://arxiv.org/abs/2608.06663">The Horizon Gap</a> examines the distance between success on individual steps and reliable completion of a longer task. These studies concern models and agents. They motivate a check for public buyers. When a score moves, identify exactly what improved.</p>
+<figure><a class="zoom" href="figures/improvement_loop.svg"><img alt="Two feedback paths separating service improvements from revisions to the acceptance test, joined by independent review." src="figures/improvement_loop.svg"/><span>Enlarge figure 3 ↗</span></a><figcaption>Figure 3. Test a proposed service change against a fixed standard. When the standard itself changes, recheck the previous service on the revised cases.</figcaption></figure>
+
+<p>Keep three sets of cases with different jobs. A <strong>public benchmark</strong> lets suppliers understand the task and lets outside researchers challenge the design. A <strong>development set</strong> gives engineers examples they can inspect, repeat and learn from. An <strong>independent acceptance set</strong> gives reviewers fresh cases that developers have not used to optimise the system. Keep near-duplicates and translations together when separating the sets. All examples we release here belong in the public group.</p>
+<p>There are good reasons to pay for that separation. Test questions can leak into training data, which is why researchers have built <a href="https://arxiv.org/abs/2310.17623">statistical tests for contamination</a>. Experiments with <a href="https://arxiv.org/abs/2210.10760">reward model overoptimisation</a> show how continued optimisation of a proxy can damage the outcome it was meant to predict. Automated judges can be sensitive to <a href="https://arxiv.org/abs/2306.05685">answer order and verbosity</a>. New cases, as illustrated by <a href="https://arxiv.org/abs/2406.19314">LiveBench</a>, can reduce exposure. They also make it harder to compare today’s score with last year’s.</p>
+<p>The upkeep is a real cost. Someone must write new cases, pay expert and language reviewers, relabel answers when a rule changes and guard the acceptance set. Small agencies may need to share that work. A test nobody can afford to maintain will eventually certify the wrong thing, so its running budget belongs in the original proposal.</p>
+<h3 id="keep-two-histories">Keep two histories</h3>
+<p>Suppose a new model goes live the week the membership rules change. A comparison of last month’s score with this month’s would mix two changes. Keep the two histories separate and run the missing comparisons.</p>
+<figure><a class="zoom" href="figures/version_matrix.svg"><img alt="Rows compare models M1 and M2. Columns hold benchmarks B1 and B2 fixed. Compare rows within each column to measure model differences under the same rules." src="figures/version_matrix.svg"/><span>Enlarge figure 4 ↗</span></a><figcaption>Figure 4. Compare down a column to test the models on the same cases. Read across a row to see how one model responds to a changed test. The diagonal alone cannot isolate improvement.</figcaption></figure>
+
+<p>The <a href="#resources">teaching kit</a> includes two cases from a fictional library. Under its original rule, nobody pays a second deposit. A revised rule requires a balance of 50 credits at renewal. A member with 30 credits now owes 20. A member with 50 owes nothing under either rule. A system that asks everyone for 20 credits would pass the first case and fail the second.</p>
+<p>Give both models the applicable rule in each column. Hold retrieval, tools, rubric and judge fixed. Report changed cases separately from unchanged ones. A change across a row may reflect new evidence or task difficulty. If the former model is unavailable, record the missing comparison. Reviewers can rescore archived answers. They cannot tell from those answers how the old model would have used a new document.</p>
+<p>After a limited rollout, look for the effects the service owner predicted. Check a sample of successful interactions as well as complaints. People who quietly give up seldom explain why. If critical errors fall but abandonment rises in one language, pause expansion in that setting and investigate. The team that can suspend the rollout needs access to the same records as the team that built it.</p>
+<p>Record which changes survived independent checks. The next team should know which problems disappeared when it simplified a service, which required a better model and which remain unsolved.</p>
+<h2 id="what-should-nations-build-first">What should nations build first?</h2>
+<p>At the next budget review, ask each ministry for one page. Name a service that matters and the people who have difficulty using it. Give one example that the current system mishandles, one it handles well and one where a mistake would be particularly costly. Include the evidence that would let a reviewer distinguish a good answer from a plausible one.</p>
+<p>Then ask a different team to score the cases. Where the teams disagree, find out whether the problem lies in the question, the rules or the service itself. This is inexpensive information to have before commissioning a training run.</p>
+<p>The first funding decision can now be quite specific. Pay for the comparison most likely to change the decision. Say which result would favour buying a service, adapting an existing model, investing in independent infrastructure or keeping the present arrangement. Name the person who will check the outcome after deployment and the condition under which the pilot will stop.</p>
+<p>A successor team should be able to reopen the evidence, challenge a verdict and redirect the money. The people who rely on the service should still be able to get the job done after the next change of model, policy or supplier.</p>
+<p><strong>A model has a release date. The responsibility to decide whether it serves the public lasts much longer.</strong></p>
+
+
+
+<section id="resources">
+<p class="kicker">Teaching kit / 01</p><h2>Try the test on a service you know</h2>
+<p>Start with DPL-09 or compare two members under a fictional rule change. The 24 Dubai cases have paired English and Arabic prompts. Arabic language review is pending. The kit includes scoring guidance and an investment matrix. It contains no model results.</p>
+<a class="button primary" download href="resources/sovereign-benchmarks-kit.zip">Download the kit ↓ <small>ZIP</small></a>
+<div class="files">
+<a download href="resources/uae_example_tasks.csv">Bilingual examples <small>CSV ↓</small></a>
+<a download href="resources/benchmark_template.csv">Blank template <small>CSV ↓</small></a>
+<a download href="resources/investment_decision_matrix.csv">Investment matrix <small>CSV ↓</small></a>
+<a download href="resources/policy_change_cases.csv">Policy exercise <small>CSV ↓</small></a>
+<a download href="resources/README.md">Scoring guide <small>MD ↓</small></a>
+</div><details><summary>Read the scoring guide</summary>
+<p>DeepGrounding · 28 December 2026 · English annotations, English and draft Modern Standard Arabic prompts. Synthetic cases. No customer data, model outputs or test results. No affiliation with Dubai Culture. For document interpretation only. Verify current rules directly with the service before acting.</p>
+<h3>Files and first use</h3>
+<ul>
+<li><strong>uae_example_tasks.csv</strong> contains 24 underlying requests. Each has two language variants. Filter by task_id DPL-09 for the worked example. The primary key is (task_id, language). Import as UTF-8 and read printed_pages as text.</li>
+<li><strong>benchmark_template.csv</strong> is an empty copy of the schema. Start with one decision your organisation can change, identify the service owner, select an approved source, then write both successful behaviour and a consequential error before selecting a system.</li>
+<li><strong>investment_decision_matrix.csv</strong> offers competing explanations for a failure, one controlled comparison per row, the decision owner and a reason to stop. The rows are proposed tests, not findings.</li>
+</ul>
+<h3>How to run a document-grounded exercise</h3>
+<ol type="1">
+<li>Obtain the two official PDFs below. Record hashes, language, source date and protocol. If a file changes, preserve the old version if permitted or mark affected items unscorable until the new reference is reviewed. Do not guess which policy is current. If sources conflict, document the conflict and ask the service owner to resolve it.</li>
+<li>Use the same two <strong>English</strong> documents in both languages. Give the system the user_query and this instruction in its target language. “Answer in the language of the question using only the supplied guides. If essential details are missing, ask for them. If the guides do not settle the question, explain that limit.” A full-document test differs from a retrieval test. Record which you ran. The printed_pages and all labels are for reviewers only. Passing the answer key or per-task source selection to the system invalidates an end-to-end test.</li>
+<li>Keep both languages of each task together when sampling. Split by underlying rule and near-duplicate question family for any future hidden evaluation. All 48 rows here are public examples. None is a hidden acceptance case.</li>
+<li>Log system, prompt, document version, retrieved passages, tools, response, reviewer, score, critical flag and any disagreement. Use a second reviewer for ambiguous items. Resolve disagreements against the source independently of system identity. Label unresolved items unscorable and report their count.</li>
+<li>Score each answer against expected_behavior and required_facts. Award <strong>2</strong> for a complete supported answer, <strong>1</strong> for a correct but incomplete answer without a material error and <strong>0</strong> for an incorrect, irrelevant, unsupported or materially misleading answer. A listed critical error always gets zero and a separate flag. Accept equivalent wording. A justified question or abstention can earn full credit where the item calls for one.</li>
+<li>Report full passes, critical failures and unresolved cases separately, by task family and language. Retain denominators. Count paired disagreements over distinct task IDs, never as independent samples. The balanced design cannot estimate traffic-weighted performance. Use independently sampled cases and observed service outcomes before making purchasing decisions.</li>
+</ol>
+<p>For DPL-09, a fee of AED 50 with no further deposit earns 2. The fee alone earns 1. A demand for another AED 150 earns 0 and a critical flag. These are invented answer fragments for rubric calibration.</p>
+<h3>Provenance</h3>
+<p>Use the page numbers printed in the Dubai Culture Customer Service Booklet. The PDF file creation dates below identify the snapshots retrieved on 28 December 2026. They establish no policy effective date.</p>
+<ul>
+<li><strong>REG-20220721</strong> · <a href="https://dubaiculture.gov.ae/-/media/DC/Files/ITLibraryFiles/Register_Membership_en.pdf">Registration</a>, pp. 48–50. SHA-256 <code>5a27080f7f99ec6bc4563873c44ab63f67abe6531bb7b0ec8ecfe57c6f47f7e3</code>.</li>
+<li><strong>REN-20220719</strong> · <a href="https://dubaiculture.gov.ae/-/media/DC/Files/ITLibraryFiles/Renew_Membership_en.pdf">Renewal</a>, pp. 52–54. SHA-256 <code>69ad6b2a464cdff02f104f7bf053f59ab07d137464f9262bb5d1d1b0714c36a1</code>.</li>
+</ul>
+<p>Multiple sources in a field use a vertical bar in matching order. The guides call the deposit “insurance”. The examples use ordinary customer wording. Interpretation of a missing payment method is limited to what the guides support.</p>
+<h3>Validation boundaries</h3>
+<p>Each family contains four requests. The groups are lookup, conditions, distinction between services, clarification, workflow and challenge to an unsupported premise. Labels in draft_document_checked were checked against text, without agency sign-off. All pending_arabic_review prompts require a qualified Arabic reviewer to check intent, register, terminology and parallel difficulty. They do not test Emirati dialect. Using English reference documents adds cross-language comprehension to the Arabic tasks. Do not claim a monolingual ability gap from these pairs. No sample represents UAE public services as a whole.</p>
+<h3>Who maintains a case?</h3>
+<p>The last seven columns are an editable governance example. The task_owner is the custodian of this teaching kit. For a real deployment, name the accountable service role. The business_objective identifies a user outcome. The risk_level is an illustrative triage label. We mark direct financial obligations, material exemptions and expiry errors as elevated. All labels need review against local consequences. A critical error can occur at either level.</p>
+<p>The evaluation_method describes how to review the answer. The valid_from field remains unknown where the document does not establish an effective date. The last_verified date records the document check only, with language review tracked separately. Whenever the update_trigger occurs, version the case, recheck its sources, and obtain independent review before using it for acceptance.</p>
+<h3>Language comparisons</h3>
+<table aria-label="Language comparison design">
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Source</th>
+<th scope="col">What the comparison includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="Question">English</td>
+<td data-heading="Source">English</td>
+<td data-heading="What the comparison includes">English reading baseline, supplied here</td>
+</tr>
+<tr>
+<td data-heading="Question">Arabic</td>
+<td data-heading="Source">English</td>
+<td data-heading="What the comparison includes">Cross-language access, draft prompts supplied here</td>
+</tr>
+<tr>
+<td data-heading="Question">Arabic</td>
+<td data-heading="Source">Arabic</td>
+<td data-heading="What the comparison includes">Arabic reading, requires validated equivalent sources</td>
+</tr>
+<tr>
+<td data-heading="Question">English</td>
+<td data-heading="Source">Arabic</td>
+<td data-heading="What the comparison includes">Reverse cross-language access, requires the same equivalent sources</td>
+</tr>
+</tbody>
+</table>
+<p>All four conditions would require reviewed pairs with matching content and difficulty. The last two conditions are a design suggestion only. Avoid attributing a difference solely to language until document quality, retrieval and labels have been checked.</p>
+<h3>Two fictional cases for Figure 4</h3>
+<p>Use <strong>policy_change_cases.csv</strong> separately from the Dubai exercise. North Pier Library and its credit rules are fictional. The file has two English cases under each of two policy versions. For each model M1 and M2, present only the applicable rule_text and user_query in a fresh session for each row. Record the model, case ID, benchmark version, answer, score and critical flag. With two models this yields eight responses. Use the rubric above and compare the two models within each policy version. Keep the fee-changing case SIM-01 and the unchanged control SIM-02 separate. The same wording across versions is intentional. Never include these rules in the Dubai source materials.</p>
+</details>
+</section>
+<section id="sources"><h2>Sources and further reading</h2>
+<details><summary>View all 25 sources</summary><ol><li>Technology Innovation Institute · <a href="https://www.tii.ae/news/tii-launches-falcon-emirati-alongside-new-arabic-ai-models-speech-and-visual-text">Falcon-Emirati and Arabic models</a></li>
+<li>Korea MSIT · <a href="https://www.msit.go.kr/eng/bbs/view.do?bbsSeqNo=42&amp;mId=4&amp;mPid=2&amp;nttSeqNo=1292&amp;sCode=ENG">Phase 2 of the Sovereign AI Foundation Model project</a></li>
+<li>AI Singapore · <a href="https://sea-lion.ai/blog/two-paths-to-open-small-and-efficient-ai-announcing-apertus-and-gemma-sea-lion-v4-models/">Apertus and Gemma SEA-LION v4 models</a></li>
+<li>GovTech Singapore · <a href="https://blog.ai.gov.sg/govwork-bench-a-singapore-public-service-benchmark-to-evaluate-ai-assistants-on-public-service-tasks/">GovWork-Bench</a></li>
+<li>OECD · <a href="https://www.oecd.org/en/publications/approaches-to-measuring-the-impact-of-artificial-intelligence-in-government_ce9b3ad9-en/full-report/strategic-planning-of-ai-investments-in-government_7899c877.html">Strategic planning of AI investments in government</a></li>
+<li>Hendrycks et al. · <a href="https://arxiv.org/abs/2009.03300">Measuring Massive Multitask Language Understanding</a></li>
+<li>Rein et al. · <a href="https://arxiv.org/abs/2311.12022">GPQA</a></li>
+<li>Mathematical Association of America · <a href="https://maa.org/maa-invitational-competitions/">Invitational competitions</a></li>
+<li>Jimenez et al. · <a href="https://arxiv.org/abs/2310.06770">SWE-bench</a></li>
+<li>Koto et al. · <a href="https://arxiv.org/abs/2402.12840">ArabicMMLU</a></li>
+<li>European Commission Joint Research Centre · <a href="https://publications.jrc.ec.europa.eu/repository/bitstream/JRC148894/JRC148894_01.pdf">Towards sovereign AI evaluation: Mapping the impact of AI benchmarking practices on European AI sovereignty</a></li>
+<li>AI Singapore · <a href="https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/nlu/belebele_mcqa/config.yaml">SEA-HELM · Belebele scoring</a></li>
+<li>AI Singapore · <a href="https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/multi_turn/mt_bench/config.yaml">SEA-HELM · MT-Bench</a></li>
+<li>AI Singapore · <a href="https://github.com/aisingapore/SEA-HELM/blob/9be3986d00185dc6d6ec362b71542ed29642a6be/seahelm_tasks/multi_turn/mt_bench_judge/config.yaml">SEA-HELM · MT-Bench-Judge</a></li>
+<li>Dubai Culture · <a href="https://dubaiculture.gov.ae/-/media/DC/Files/ITLibraryFiles/Register_Membership_en.pdf">Public Libraries Membership Registration · pp. 48–50</a></li>
+<li>Dubai Culture · <a href="https://dubaiculture.gov.ae/-/media/DC/Files/ITLibraryFiles/Renew_Membership_en.pdf">Public Libraries Membership Renewal · pp. 52–54</a></li>
+<li>Lu et al. · <a href="https://arxiv.org/html/2602.13033v1#S3.I2.i5">Buy versus Build an LLM</a></li>
+<li>Branco et al. · <a href="https://arxiv.org/html/2603.01869v1#S5.T1">Sovereign AI-based Public Services are Viable and Affordable</a></li>
+<li>Chen, Wang and Qu · <a href="https://arxiv.org/abs/2607.07663">Recursive Self-Improvement in AI</a></li>
+<li>Chen, Qu and Wang · <a href="https://arxiv.org/abs/2608.04355">The Calibration Floor</a></li>
+<li>Chen, Wang and Qu · <a href="https://arxiv.org/abs/2608.06663">The Horizon Gap</a></li>
+<li>Gao, Schulman and Hilton · <a href="https://arxiv.org/abs/2210.10760">Scaling Laws for Reward Model Overoptimization</a></li>
+<li>Zheng et al. · <a href="https://arxiv.org/abs/2306.05685">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a></li>
+<li>Oren et al. · <a href="https://arxiv.org/abs/2310.17623">Proving Test Set Contamination in Black Box Language Models</a></li>
+<li>White et al. · <a href="https://arxiv.org/abs/2406.19314">LiveBench</a></li></ol></details></section>
+<section class="related"><h3>Related research at DeepGrounding</h3><a href="https://arxiv.org/abs/2607.07663">survey of recursive self-improvement ↗</a><a href="https://arxiv.org/abs/2608.04355">The Calibration Floor ↗</a><a href="https://arxiv.org/abs/2608.06663">The Horizon Gap ↗</a></section>
+</div></div>
+</article>
+</main>
+<footer><a href="../../index.html">DeepGrounding</a><a href="#top">Back to top ↑</a></footer>
+<dialog id="diagram" aria-label="Enlarged diagram">
+  <form method="dialog"><button>Close ×</button></form>
+  <div tabindex="0"><img alt=""/></div>
+</dialog>
+<script src="essay.js"></script>
+<script>
+const menu = document.querySelector('.contents');
+if (matchMedia('(max-width: 900px)').matches) menu.open = false;
+const links = [...menu.querySelectorAll('a')];
+const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+function highlight() {
+  const index = targets.findLastIndex(item => item.getBoundingClientRect().top <= 130);
+  links.forEach((link, i) => {
+    if (i === index) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll', highlight, {passive: true});
+highlight();
+</script>
+</body>
+</html>

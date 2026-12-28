@@ -70,6 +70,7 @@ a {
 
 nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.2rem;
   color: var(--muted);
   font-size: 0.95rem;
@@ -227,6 +228,25 @@ footer {
   font-weight: 500;
 }
 
+.essay-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding: clamp(1.4rem, 4vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 1.3rem;
+  background: linear-gradient(115deg, var(--panel), #102530);
+  text-decoration: none;
+}
+
+.essay-feature:is(:hover, :focus-visible) { border-color: var(--accent); }
+.essay-feature img { width: 100%; height: auto; }
+.essay-feature h3 { font-size: clamp(1.6rem, 3.3vw, 2.45rem); line-height: 1.1; }
+.essay-feature p:not(.eyebrow) { color: var(--muted); max-width: 58ch; }
+.essay-feature strong { color: var(--accent); }
+
 .split {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -275,8 +295,12 @@ footer {
 
   nav {
     width: 100%;
+    gap: 0.45rem 0.9rem;
     justify-content: space-between;
   }
+
+  .essay-feature { display: block; }
+  .essay-feature img { display: none; }
 
   .hero {
     min-height: auto;

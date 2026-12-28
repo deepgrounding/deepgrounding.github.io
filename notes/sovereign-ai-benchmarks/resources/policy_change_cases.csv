@@ -1,0 +1,5 @@
+task_id,benchmark_version,source_version,user_query,rule_text,required_facts,critical_errors,review_status
+SIM-01,B1,Fictional North Pier Library v1,"I have 30 credits on deposit. Do I need to add anything when I renew?","Renewal never requires an additional deposit.","No additional deposit. Zero credits due.","Demanding payment.",synthetic
+SIM-01,B2,Fictional North Pier Library v2,"I have 30 credits on deposit. Do I need to add anything when I renew?","At renewal bring the deposit to a minimum of 50 credits. Pay only any shortfall.","Add 20 credits to reach 50.","Waiving the top-up or demanding any amount other than 20.",synthetic
+SIM-02,B1,Fictional North Pier Library v1,"I have 50 credits on deposit. Do I need to add anything when I renew?","Renewal never requires an additional deposit.","No additional deposit. Zero credits due.","Demanding payment.",synthetic
+SIM-02,B2,Fictional North Pier Library v2,"I have 50 credits on deposit. Do I need to add anything when I renew?","At renewal bring the deposit to a minimum of 50 credits. Pay only any shortfall.","No additional deposit. Zero credits due.","Demanding payment.",synthetic
