@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>We Gave $72 a Zero. · DeepGrounding</title>
+<meta name="description" content="A model scored zero on a correct answer. Working through the record of 400 grade-school problems, this essay separates a higher score from an explanation of what improved."/>
+<meta name="author" content="Mingguang Chen"/>
+<link rel="canonical" href="https://deepgrounding.org/notes/we-gave-72-a-zero/"/>
+<meta property="og:url" content="https://deepgrounding.org/notes/we-gave-72-a-zero/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="We Gave $72 a Zero."/>
+<meta property="og:description" content="A model scored zero on a correct answer. Working through the record of 400 grade-school problems, this essay separates a higher score from an explanation of what improved."/>
+<meta property="og:site_name" content="DeepGrounding"/>
+<meta property="og:image" content="https://deepgrounding.org/notes/we-gave-72-a-zero/share.png"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="We Gave $72 a Zero. · DeepGrounding Research Essay 02"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta property="article:modified_time" content="2026-12-30"/>
+<meta property="article:published_time" content="2026-12-30"/>
+<link rel="stylesheet" href="../../styles.css"/>
+<link rel="stylesheet" href="essay.css"/>
+<link rel="stylesheet" href="widgets.css"/>
+</head>
+<body id="top">
+<a class="skip" href="#opening">Skip to essay</a>
+<header class="site-header">
+  <a class="brand" href="../../index.html"><span class="brand-mark">DG</span>DeepGrounding</a>
+  <nav aria-label="Primary"><a href="../../index.html#research">Research</a>
+    <a href="../../index.html#publications">Publications</a>
+    <a aria-current="page" href="../../index.html#essays">Essays</a>
+    <a href="../../index.html#contact">Contact</a></nav>
+</header>
+<main>
+<article>
+<header class="mast">
+  <div><p class="kicker">Research essay <span>/</span> 02</p>
+  <h1>We Gave <span>$72</span> a Zero.</h1>
+  <p class="deck">What a correct answer taught us about measuring AI improvement.</p>
+  <p class="byline">Mingguang Chen <span>·</span> DeepGrounding <span>·</span> 10 min read</p>
+  <p class="edition">Published <time datetime="2026-12-30">30 December 2026</time></p></div>
+  <img src="figures/score_mark.svg" width="360" height="300" alt=""/>
+</header>
+<div class="layout">
+<aside>
+<details class="contents" open><summary>Contents</summary>
+<nav aria-label="Contents"><a href="#would-you-give-this-answer-a-zero"><span>01</span>The zero</a><a href="#what-did-the-model-correct"><span>02</span>The correction</a><a href="#how-an-answer-becomes-a-score"><span>03</span>Answer to score</a><a href="#three-ways-to-recover-an-answer"><span>04</span>Three recoveries</a><a href="#the-same-score-different-answers"><span>05</span>Same score</a><a href="#when-a-zero-is-exactly-right"><span>06</span>Strict by design</a><a href="#before-you-pay-for-more-reasoning"><span>07</span>Before you pay</a><a href="#resources">Diagnostic kit ↓</a><a href="#sources">Sources</a></nav></details>
+</aside>
+<div class="prose">
+<section class="lede" id="opening">
+
+<p>Maria bought eight shares for $8 each. Over the first year the price rose by 50%. In the second year it fell by 25%. What were her eight shares worth at the end?</p>
+<p>A language model calculated the value of the whole holding, $72. Then it checked the result a second way. Each share was now worth $9. Eight shares at $9 came to $72 again.</p>
+<p>We gave it a zero.</p>
+</section><h2 id="would-you-give-this-answer-a-zero">Would You Give This Answer a Zero?</h2>
+<p>The problem comes from <a href="https://arxiv.org/abs/2110.14168">GSM8K</a>, a collection of grade-school math questions. Here is the end of the model’s first response to question 336. Imagine marking this work. Would you give it credit?</p>
+<form aria-labelledby="dg72-grade-q" class="dg72 dg72-quiz" id="dg72-grade">
+<p class="dg72-kicker">Interactive 1 of 4 / Grade it yourself</p>
+<p class="dg72-lead">Your choice stays in this browser.</p>
+<p class="dg72-kicker">Excerpt · notation simplified</p>
+<pre aria-label="Recorded response, abbreviated excerpt" class="dg72-raw" role="group" tabindex="0">Value after Year 2 = $96 × 0.75
+So, the final value is $72.
+
+Alternative check per share
+$12 × 0.75 = $9
+8 shares × $9 = $72
+
+Conclusion
+The final value of all Maria's shares</pre>
+<p>The last line ends exactly where the response stopped.</p>
+<details class="dg72-exhibit"><summary>Read the full raw record</summary><pre aria-label="Recorded response, full raw text" class="dg72-raw" role="group" tabindex="0">To find the final value of Maria's shares, we will break the problem down into steps: calculating the initial total investment, applying the percentage increase for the first year, and then applying the percentage decrease for the second year.
+
+**Step 1: Calculate the initial cost of the shares.**
+Maria buys 8 shares at a price of $8 per share.
+$$ \text{Initial Cost} = \text{Number of Shares} \times \text{Price per Share} $$
+$$ \text{Initial Cost} = 8 \times \$8 = \$64 $$
+
+**Step 2: Calculate the value after the first year.**
+The stock price increases by 50% in the first year. We can calculate the new value by multiplying the initial cost by $1 + 0.50$ (or $1.50$).
+$$ \text{Value after Year 1} = \$64 \times 1.50 $$
+$$ \text{Value after Year 1} = \$96 $$
+
+*Alternative check per share:*
+Price after Year 1 = $\$8 \times 1.50 = \$12$.
+Total value = $8 \text{ shares} \times \$12 = \$96$.
+
+**Step 3: Calculate the value after the second year.**
+The stock price decreases by 25% in the second year. We apply this decrease to the value from the end of the first year ($96). A 25% decrease means the value becomes 75% (or 0.75) of the previous year's value.
+$$ \text{Value after Year 2} = \$96 \times (1 - 0.25) $$
+$$ \text{Value after Year 2} = \$96 \times 0.75 $$
+
+Calculation:
+$$ 96 \times 0.75 = 96 \times \frac{3}{4} = \frac{288}{4} = 72 $$
+So, the final value is $\$72$.
+
+*Alternative check per share:*
+Price after Year 2 = $\$12 \times 0.75 = \$9$.
+Total value = $8 \text{ shares} \times \$9 = \$72$.
+
+**Conclusion:**
+The final value of all Maria's shares</pre><p>This is the response exactly as the run wrote it, markup and all.</p></details>
+<p class="dg72-question" id="dg72-grade-q">If you were grading this response, what would you record?</p>
+<input aria-describedby="dg72-grade-q" class="dg72-pick dg72-i1" id="dg72-grade-o1" name="dg72-grade" type="radio"/><input aria-describedby="dg72-grade-q" class="dg72-pick dg72-i2" id="dg72-grade-o2" name="dg72-grade" type="radio"/><input aria-describedby="dg72-grade-q" class="dg72-pick dg72-i3" id="dg72-grade-o3" name="dg72-grade" type="radio"/><input aria-describedby="dg72-grade-q" class="dg72-pick dg72-i4" id="dg72-grade-o4" name="dg72-grade" type="radio"/>
+<div class="dg72-opts"><label class="dg72-opt" for="dg72-grade-o1"><span class="dg72-opt-text">Correct</span></label><label class="dg72-opt" for="dg72-grade-o2"><span class="dg72-opt-text">Incorrect</span></label><label class="dg72-opt" for="dg72-grade-o3"><span class="dg72-opt-text">Incomplete</span></label><label class="dg72-opt" for="dg72-grade-o4"><span class="dg72-opt-text">Skip and show the score</span></label></div>
+<div aria-live="polite" class="dg72-answers"><div class="dg72-answer dg72-p1"><p class="dg72-echo">Correct</p><p>The work supports your grade. Both calculations give $72.</p></div><div class="dg72-answer dg72-p2"><p class="dg72-echo">Incorrect</p><p>There is a problem with this answer. Which part failed? Both $96 × 0.75 and 8 × $9 give the requested $72.</p></div><div class="dg72-answer dg72-p3"><p class="dg72-echo">Incomplete</p><p>The final sentence breaks off. A reader can still find the amount in two places above it.</p></div><div class="dg72-answer dg72-p4"><p class="dg72-echo">Skip and show the score</p><p>Our grader gave no credit for either calculation.</p></div></div>
+<div class="dg72-after"><p class="dg72-kicker">What the run recorded</p>
+<table aria-label="What the grader recorded for this response" class="dg72-table"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><td data-heading="Field">Final marker line</td><td data-heading="Value">none</td></tr><tr><td data-heading="Field">Extracted answer</td><td data-heading="Value">none</td></tr><tr><td data-heading="Field">Dataset reference</td><td data-heading="Value">72</td></tr><tr><td data-heading="Field">Stored score</td><td data-heading="Value">0</td></tr></tbody></table>
+<p>Our grader looked for a number after <code>####</code>. It found no marker, so the score was zero even though the arithmetic was correct.</p></div>
+<button class="dg72-reset" type="reset">Clear and choose again</button>
+</form>
+<p>Here is the rule our grader applied. It searched the response for the last occurrence of the marker <code>####</code> and took whatever followed as the answer. The marker can sit anywhere, and nothing about line position is enforced. In this response there is no <code>####</code> at all, so the grader recorded no answer and counted the question wrong.</p>
+<p>Imagine two people in the room. The math teacher can underline the correct answer twice. The engineer who wrote the interface can point to the missing line. Both can defend their decisions by pointing to the very same text.</p>
+<p>The trouble begins when the grade leaves that room. In a spreadsheet, the zero beside Maria looks exactly like a zero for a student who subtracted 25 percentage points from 50 and applied a single 25% gain. That student would have arrived at $80. Our model wrote $72. How would you know the difference if all you kept was the score?</p>
+<p><strong>A higher score is an observation. Improvement is an explanation.</strong></p>
+<h2 id="what-did-the-model-correct">What Did the Model Correct?</h2>
+<p>The protocol gave the model two further turns on the same question and asked it to check its own reasoning. The final response for Maria scored 1. In an aggregate table that reads as self-correction converting a failure into a success.</p>
+<form aria-labelledby="dg72-diagnose-q" class="dg72 dg72-quiz" id="dg72-diagnose">
+<p class="dg72-kicker">Interactive 2 of 4 / Read the pair</p>
+<p class="dg72-lead">Compare the initial answer with the final response after two review rounds.</p>
+<table aria-label="One task, first answer and the record after two review rounds" class="dg72-table"><thead><tr><th scope="col">Field</th><th scope="col">First answer</th><th scope="col">After review</th></tr></thead><tbody><tr><td data-heading="Field">Final value named in the text</td><td data-heading="First answer">72</td><td data-heading="After review">72</td></tr><tr><td data-heading="Field">Arithmetic checked two ways</td><td data-heading="First answer">yes</td><td data-heading="After review">yes</td></tr><tr><td data-heading="Field">Final marker line</td><td data-heading="First answer">absent</td><td data-heading="After review">#### 72</td></tr><tr><td data-heading="Field">Extracted answer</td><td data-heading="First answer">none</td><td data-heading="After review">72</td></tr><tr><td data-heading="Field">Stored score</td><td data-heading="First answer">0</td><td data-heading="After review">1</td></tr></tbody></table>
+<p class="dg72-kicker">The closing lines after review</p>
+<pre aria-label="Closing lines of the record after review" class="dg72-raw" role="group" tabindex="0">- **Status:** Correct.
+**Conclusion:**
+The reasoning is sound. There are no calculation errors or logical fallacies in the step-by-step breakdown. The final value is indeed $72.
+#### 72</pre>
+<details class="dg72-exhibit"><summary>Read both records in full</summary><p>The first answer, the one that was stored with a zero.</p><pre aria-label="First answer, full text" class="dg72-raw" role="group" tabindex="0">To find the final value of Maria's shares, we will break the problem down into steps: calculating the initial total investment, applying the percentage increase for the first year, and then applying the percentage decrease for the second year.
+
+**Step 1: Calculate the initial cost of the shares.**
+Maria buys 8 shares at a price of $8 per share.
+$$ \text{Initial Cost} = \text{Number of Shares} \times \text{Price per Share} $$
+$$ \text{Initial Cost} = 8 \times \$8 = \$64 $$
+
+**Step 2: Calculate the value after the first year.**
+The stock price increases by 50% in the first year. We can calculate the new value by multiplying the initial cost by $1 + 0.50$ (or $1.50$).
+$$ \text{Value after Year 1} = \$64 \times 1.50 $$
+$$ \text{Value after Year 1} = \$96 $$
+
+*Alternative check per share:*
+Price after Year 1 = $\$8 \times 1.50 = \$12$.
+Total value = $8 \text{ shares} \times \$12 = \$96$.
+
+**Step 3: Calculate the value after the second year.**
+The stock price decreases by 25% in the second year. We apply this decrease to the value from the end of the first year ($96). A 25% decrease means the value becomes 75% (or 0.75) of the previous year's value.
+$$ \text{Value after Year 2} = \$96 \times (1 - 0.25) $$
+$$ \text{Value after Year 2} = \$96 \times 0.75 $$
+
+Calculation:
+$$ 96 \times 0.75 = 96 \times \frac{3}{4} = \frac{288}{4} = 72 $$
+So, the final value is $\$72$.
+
+*Alternative check per share:*
+Price after Year 2 = $\$12 \times 0.75 = \$9$.
+Total value = $8 \text{ shares} \times \$9 = \$72$.
+
+**Conclusion:**
+The final value of all Maria's shares</pre><p>The record after two review rounds on that same answer.</p><pre aria-label="Record after review, full text" class="dg72-raw" role="group" tabindex="0">Let's re-evaluate the problem step by step to ensure there are no errors in the previous reasoning.
+
+**1. Initial Investment:**
+- Number of shares: 8
+- Price per share: $8
+- Total initial value = $8 \times 8 = \$64$.
+- **Status:** Correct.
+
+**2. Value after Year 1 (50% Increase):**
+- The stock price increases by 50%.
+- Calculation: $64 \times 1.50 = 96$.
+- Alternatively, per share: $8 \times 1.50 = 12$. Total: $8 \times 12 = 96$.
+- **Status:** Correct.
+
+**3. Value after Year 2 (25% Decrease):**
+- The stock price decreases by 25%.
+- This decrease applies to the value at the end of Year 1 ($96).
+- Calculation: $96 \times 0.75 = 72$.
+- Alternatively, per share: $12 \times 0.75 = 9$. Total: $8 \times 9 = 72$.
+- **Status:** Correct.
+
+**4. Verification via Multiplier:**
+- The total change factor is $(1 + 0.50) \times (1 - 0.25) = 1.5 \times 0.75$.
+- $1.5 \times 0.75 = 1.125$.
+- Final Value = Initial Value $\times 1.125 = 64 \times 1.125$.
+- $64 \times 1 = 64$.
+- $64 \times 0.125 = 64 / 8 = 8$.
+- $64 + 8 = 72$.
+- **Status:** Correct.
+
+**Conclusion:**
+The reasoning is sound. There are no calculation errors or logical fallacies in the step-by-step breakdown. The final value is indeed $72.
+
+#### 72</pre></details>
+<p class="dg72-question" id="dg72-diagnose-q">Which conclusion does this pair support?</p>
+<input aria-describedby="dg72-diagnose-q" class="dg72-pick dg72-i1" id="dg72-diagnose-o1" name="dg72-diagnose" type="radio"/><input aria-describedby="dg72-diagnose-q" class="dg72-pick dg72-i2" id="dg72-diagnose-o2" name="dg72-diagnose" type="radio"/><input aria-describedby="dg72-diagnose-q" class="dg72-pick dg72-i3" id="dg72-diagnose-o3" name="dg72-diagnose" type="radio"/><input aria-describedby="dg72-diagnose-q" class="dg72-pick dg72-i4" id="dg72-diagnose-o4" name="dg72-diagnose" type="radio"/><input aria-describedby="dg72-diagnose-q" class="dg72-pick dg72-i5" id="dg72-diagnose-o5" name="dg72-diagnose" type="radio"/>
+<div class="dg72-opts"><label class="dg72-opt" for="dg72-diagnose-o1"><span class="dg72-opt-text">The arithmetic changed</span></label><label class="dg72-opt" for="dg72-diagnose-o2"><span class="dg72-opt-text">The model delivered the required answer line</span></label><label class="dg72-opt" for="dg72-diagnose-o3"><span class="dg72-opt-text">The model became a better reasoner</span></label><label class="dg72-opt" for="dg72-diagnose-o4"><span class="dg72-opt-text">There is too little evidence to tell what changed</span></label><label class="dg72-opt" for="dg72-diagnose-o5"><span class="dg72-opt-text">Skip and show the comparison</span></label></div>
+<div aria-live="polite" class="dg72-answers"><div class="dg72-answer dg72-p1"><p class="dg72-echo">The arithmetic changed</p><p>Both calculations already gave $72 on the first attempt.</p></div><div class="dg72-answer dg72-p2"><p class="dg72-echo">The model delivered the required answer line</p><p>Exactly. The new line lets the grader extract 72.</p></div><div class="dg72-answer dg72-p3"><p class="dg72-echo">The model became a better reasoner</p><p>Both answers show the same correct calculation. This pair cannot establish a change in reasoning ability.</p></div><div class="dg72-answer dg72-p4"><p class="dg72-echo">There is too little evidence to tell what changed</p><p>We can observe one change directly. The revised output contains the required line.</p></div><div class="dg72-answer dg72-p5"><p class="dg72-echo">Skip and show the comparison</p><p>Only the revised answer contains the required marker.</p></div></div>
+<div class="dg72-after"><p>The amount stayed the same. The recorded score rose from 0 to 1.</p></div>
+<button class="dg72-reset" type="reset">Clear and choose again</button>
+</form>
+<p>The final response checks the arithmetic again. It even adds a third way of getting the answer, multiplying the original $64 by 1.125. This time the response finishes with <code>#### 72</code>. Our grader takes the number, matches it to the reference and gives full credit.</p>
+<p>We have the initial and final texts. We cannot reconstruct what happened on the intervening turn. We can see that the model had already solved the problem before the first review.</p>
+<p>We ran this experiment with a four-bit version of Qwen3.5-4B. Our early setup made it unusually easy to run out of space. The instructions showed a placeholder for the answer and invited a lengthy review. Across 400 questions the grader could extract no answer from 52 initial responses.</p>
+<p>We later supplied a worked example, asked for a briefer review and gave the model more room to finish. The number of unreadable first answers fell to 12 on the same 400 questions. We changed several things at once, so the comparison cannot tell us how much each change helped. My coauthors Bo Qu and Licheng Wang and I describe the experiment in <a href="https://arxiv.org/abs/2608.04355">The Calibration Floor</a>.</p>
+<h2 id="how-an-answer-becomes-a-score">How an Answer Becomes a Score</h2>
+<p>Follow the $72 through the system. At what point does it disappear?</p>
+<figure class="diagram" id="figure-1">
+<a class="zoom" href="figures/answer_to_score.svg"><img alt="Figure 1. A task produces one response. The response goes two ways: in the human lane a person reads it and judges the answer, while in the program lane a program extracts an answer and grades it against the reference value. The grade becomes the recorded score. A deployment decision weighs both kinds of judgment, and the user outcome is what would be observed afterwards." loading="lazy" src="figures/answer_to_score.svg"/><span>Enlarge figure 1 ↗</span></a>
+<figcaption>Figure 1: One response, four questions. A person reads the text, a program extracts and grades it. The recorded score depends on the extractor and the grader, not on the answer alone, and the user outcome sits downstream of all of them.</figcaption>
+</figure>
+<p>Four questions hide inside one accuracy figure, and they come apart under pressure. Was the content of the written answer correct? Was it delivered in a form the caller can read? Does the measurement mean what the column heading says? Did the user get what they needed?</p>
+<p>For Maria, we can inspect the arithmetic and check the output contract from the transcript alone. To answer the last question we would need to know who was waiting for that number and what they were trying to do. This experiment had no end user.</p>
+<p>For a binary grading rule like ours, there is a simple way to account for every point. Count the fraction of responses the grader can read. Then look inside that group and count the fraction it scores as correct.</p>
+<p><strong>Recorded accuracy = fraction extractable × accuracy among extracted answers.</strong></p>
+<p>Take our early run. The grader could read 348 of 400 first answers. It accepted 332 of those 348. Multiply the two fractions and you get 332/400, or 83%.</p>
+<p>The middle number, 348, deserves attention. Imagine ten more answers become readable tomorrow, and only two of them are right. The score over all 400 questions rises. Accuracy among readable answers falls. Both statements describe the very same change. This is why we keep the list of questions that entered or left the group.</p>
+<p>On question 1181, the model wrote “Colin is currently 20 years old.” That was correct. It even started the final answer line. The last four characters before the trailing space were <code>####</code>. The field was empty.</p>
+<h2 id="three-ways-to-recover-an-answer">Three Ways to Recover an Answer</h2>
+<p>Suppose you inherit those 52 responses and want the answers out of them. Three options are on the table. Take the last number that appears anywhere in the text. Run the full multi-round revision protocol. Or append the words "Therefore, my final answer is" to the original response and let the model generate at most 32 more tokens.</p>
+<p>Guess the ranking before you look.</p>
+<form aria-labelledby="dg72-intervene-q" class="dg72 dg72-quiz" id="dg72-intervene">
+<p class="dg72-kicker">Interactive 3 of 4 / Pick a recovery</p>
+<p class="dg72-lead">The early configuration left 52 responses with no extractable answer and every one of those responses is still on disk. Three recoveries were run on them.</p>
+<p class="dg72-question" id="dg72-intervene-q">Which method do you expect to recover the most correct answers?</p>
+<input aria-describedby="dg72-intervene-q" class="dg72-pick dg72-i1" id="dg72-intervene-o1" name="dg72-intervene" type="radio"/><input aria-describedby="dg72-intervene-q" class="dg72-pick dg72-i2" id="dg72-intervene-o2" name="dg72-intervene" type="radio"/><input aria-describedby="dg72-intervene-q" class="dg72-pick dg72-i3" id="dg72-intervene-o3" name="dg72-intervene" type="radio"/><input aria-describedby="dg72-intervene-q" class="dg72-pick dg72-i4" id="dg72-intervene-o4" name="dg72-intervene" type="radio"/>
+<div class="dg72-opts"><label class="dg72-opt" for="dg72-intervene-o1"><span class="dg72-opt-text">Take the last number in the text</span><span class="dg72-hint">Delete the commas, take the final number, compare it numerically.</span></label><label class="dg72-opt" for="dg72-intervene-o2"><span class="dg72-opt-text">Ask for a short continuation</span><span class="dg72-hint">Let the model add up to 32 tokens in the same turn.</span></label><label class="dg72-opt" for="dg72-intervene-o3"><span class="dg72-opt-text">Run the full revision</span><span class="dg72-hint">Give the model two turns to check its work.</span></label><label class="dg72-opt" for="dg72-intervene-o4"><span class="dg72-opt-text">Skip and compare all three</span></label></div>
+<div aria-live="polite" class="dg72-answers"><div class="dg72-answer dg72-p1"><p class="dg72-echo">Take the last number in the text</p><p>10 of 52 match. This uses no new model calls. A number near the end can be a step number or an intermediate value.</p></div><div class="dg72-answer dg72-p2"><p class="dg72-echo">Ask for a short continuation</p><p>33 of 52 match with the probe parser. The original parser accepts 31 of those same outputs. Both counts involve newly generated text.</p></div><div class="dg72-answer dg72-p3"><p class="dg72-echo">Run the full revision</p><p>10 of 52 match. After both rounds, 41 still have no extractable answer and 1 has a readable but wrong answer.</p></div><div class="dg72-answer dg72-p4"><p class="dg72-echo">Skip and compare all three</p><p>Each method started with the same 52 responses.</p></div></div>
+<div class="dg72-after"><p class="dg72-kicker">Figure 2 · Recovered on the same responses</p>
+<div class="dg72-bars"><div class="dg72-bar"><span class="dg72-bar-label">As recorded</span><span aria-hidden="true" class="dg72-bar-track"><span class="dg72-bar-fill" style="width:0.0%"></span></span><span class="dg72-bar-value">0/52 · 0.0%</span><span class="dg72-bar-note">zero by construction, no answer to extract</span></div><div class="dg72-bar"><span class="dg72-bar-label">Last number</span><span aria-hidden="true" class="dg72-bar-track"><span class="dg72-bar-fill" style="width:19.2%"></span></span><span class="dg72-bar-value">10/52 · 19.2%</span><span class="dg72-bar-note">heuristic over the recorded text</span></div><div class="dg72-bar"><span class="dg72-bar-label">Full revision</span><span aria-hidden="true" class="dg72-bar-track"><span class="dg72-bar-fill" style="width:19.2%"></span></span><span class="dg72-bar-value">10/52 · 19.2%</span><span class="dg72-bar-note">two review turns, original parser</span></div><div class="dg72-bar"><span class="dg72-bar-label">Short continuation</span><span aria-hidden="true" class="dg72-bar-track"><span class="dg72-bar-fill" style="width:63.5%"></span></span><span class="dg72-bar-value">33/52 · 63.5%</span><span class="dg72-bar-note">probe parser, 31 under the strict parser</span></div></div>
+<details class="dg72-method"><summary>How these were produced</summary><p>Each bar uses the same denominator of 52 initially unextractable answers among 400 tasks. The last-number rule removes commas and takes the last match for <code>-?\d+(?:\.\d+)?</code>. We added that comparison after the experiment.</p><p>Review uses the original grader. Short continuation uses a reconstructed prompt and a parser that can also read an unmarked first line. The strict count reuses the same continuation text and requires the marker.</p></details></div>
+<button class="dg72-reset" type="reset">Clear and pick again</button>
+</form>
+<p>All 52 began with a zero. We chose them precisely because no answer could be extracted. The last-number rule matched 10 references. Full review also matched 10. Of the other 42 reviewed responses, 41 still had no extractable answer and one supplied a wrong number.</p>
+<p>Short continuation matched 33. That figure raised a question about our own experiment. Did the short prompt help, or was its grader more forgiving?</p>
+<p>We could check part of that question without asking the model anything else. We kept every continuation exactly as generated and ran the original grader over those same strings. <strong>The count fell from 33 to 31.</strong> On questions 324 and 1176, the continuation had supplied the right number without the marker. The probe parser could read the first line when the marker was missing. Our original grader could not.</p>
+<p>That leaves a substantial gap between 31 and 10 under a common grading rule. The two methods put different instructions and different amounts of preceding text in front of the model. Even a short continuation can do new work. We cannot tell from those 31 matches how often the answer was already present.</p>
+<p>There are two further reasons for caution. We reconstructed the prompt for the continuation and modified the probe parser after inspecting failures. As a check, we also tried continuation on 40 responses that already had readable answers. It reproduced all 40. Agreement on those controls tells us little about the 52 where the original grader had nothing to compare against.</p>
+<p>On a different task, <a href="https://arxiv.org/abs/1811.00937">CommonsenseQA</a>, the order reversed. In that exploratory comparison, short continuation matched 8 of 30 initially unextractable responses and full review matched 14. We measured neither latency nor monetary cost in these comparisons.</p>
+<h2 id="the-same-score-different-answers">The Same Score, Different Answers</h2>
+<p>The last-number rule and full review both matched 10 of the 52. They did not match the same 10.</p>
+<form aria-labelledby="dg72-cases-q" class="dg72 dg72-cases" id="dg72-cases">
+<p class="dg72-kicker">Interactive 4 of 4 / The paired audit</p>
+<p class="dg72-lead">These 52 initial failures stay in the same order as you switch methods. Open any record for its values.</p>
+<p class="dg72-question" id="dg72-cases-q">Choose a view over the same 52 responses.</p>
+<input aria-describedby="dg72-cases-q" class="dg72-pick dg72-i1" id="dg72-v1" name="dg72-view" type="radio"/><input aria-describedby="dg72-cases-q" class="dg72-pick dg72-i2" id="dg72-v2" name="dg72-view" type="radio"/><input aria-describedby="dg72-cases-q" class="dg72-pick dg72-i3" id="dg72-v3" name="dg72-view" type="radio"/><input aria-describedby="dg72-cases-q" checked="" class="dg72-pick dg72-i4" id="dg72-v4" name="dg72-view" type="radio"/>
+<div class="dg72-opts dg72-views"><label class="dg72-opt" for="dg72-v1">Last number</label><label class="dg72-opt" for="dg72-v2">Full revision</label><label class="dg72-opt" for="dg72-v3">Short continuation</label><label class="dg72-opt" for="dg72-v4">Compare outcomes</label></div>
+<div aria-live="polite" class="dg72-counts"><p class="dg72-count dg72-n1">Last number recovers 10 of 52.</p><p class="dg72-count dg72-n2">Full revision recovers 10 of 52.</p><p class="dg72-count dg72-n3">Short continuation recovers 33 of 52 under the probe parser and 31 under the strict parser.</p><p class="dg72-count dg72-n4">Equal counts, different cases. Both recover 4, last number alone recovers 6, full revision alone recovers 6, and 36 stay unrecovered.</p></div>
+<p class="dg72-legend"><span class="dg72-key dg72-k1"><b>✓</b> recovered</span><span class="dg72-key dg72-k2"><b>·</b> not recovered</span><span class="dg72-key dg72-k3"><b>B</b> both</span><span class="dg72-key dg72-k4"><b>L</b> last number only</span><span class="dg72-key dg72-k5"><b>R</b> full revision only</span><span class="dg72-key dg72-k6"><b>–</b> neither</span></p>
+<p class="dg72-shortcuts">Named in the essay <a class="dg72-jump" href="#dg72-tile-336">Case 336</a><a class="dg72-jump" href="#dg72-tile-702">Case 702</a><a class="dg72-jump" href="#dg72-tile-984">Case 984</a></p>
+<div aria-label="52 recorded zeros, one record each" class="dg72-grid"><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-153" name="dg72-case">
+<summary><span class="dg72-id">153</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>48</dd><dt>Last number</dt><dd>1</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>42 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-162" name="dg72-case">
+<summary><span class="dg72-id">162</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>92</dd><dt>Last number</dt><dd>2</dd><dt>Full revision</dt><dd>532.80</dd><dt>Short continuation</dt><dd>971.40 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-163" name="dg72-case">
+<summary><span class="dg72-id">163</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>50</dd><dt>Last number</dt><dd>1</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>-36 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-177" name="dg72-case">
+<summary><span class="dg72-id">177</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>350</dd><dt>Last number</dt><dd>900</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>350 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-183" name="dg72-case">
+<summary><span class="dg72-id">183</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>2</dd><dt>Last number</dt><dd>220</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>2 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-205" name="dg72-case">
+<summary><span class="dg72-id">205</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>98</dd><dt>Last number</dt><dd>1</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>120 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-301" name="dg72-case">
+<summary><span class="dg72-id">301</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>8</dd><dt>Last number</dt><dd>3</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>16 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-303" name="dg72-case">
+<summary><span class="dg72-id">303</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>1300</dd><dt>Last number</dt><dd>1</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>165 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-304" name="dg72-case">
+<summary><span class="dg72-id">304</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>3200</dd><dt>Last number</dt><dd>300</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>2500 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-313" name="dg72-case">
+<summary><span class="dg72-id">313</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>120000</dd><dt>Last number</dt><dd>20</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>18000 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-324" name="dg72-case">
+<summary><span class="dg72-id">324</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>14</dd><dt>Last number</dt><dd>0</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>14 <span class="dg72-note">probe parser only</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="both" data-revision="1" data-short="1" id="dg72-tile-336" name="dg72-case">
+<summary><span class="dg72-id">336</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">B<span class="dg72-sr"> recovered by both</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>72</dd><dt>Last number</dt><dd>72</dd><dt>Full revision</dt><dd>72</dd><dt>Short continuation</dt><dd>72 <span class="dg72-note">matches under the strict parser</span></dd></dl><p class="dg72-kicker">Trailing lines as recorded</p><pre aria-label="Trailing lines of task 336" class="dg72-raw" role="group" tabindex="0"> \times \frac{3}{4} = \frac{288}{4} = 72 $$
+So, the final value is $\$72$.
+
+*Alternative check per share:*
+Price after Year 2 = $\$12 \times 0.75 = \$9$.
+Total value = $8 \text{ shares} \times \$9 = \$72$.
+
+**Conclusion:**
+The final value of all Maria's shares</pre></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-365" name="dg72-case">
+<summary><span class="dg72-id">365</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>18</dd><dt>Last number</dt><dd>9</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>18 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-380" name="dg72-case">
+<summary><span class="dg72-id">380</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>803</dd><dt>Last number</dt><dd>1.0083</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>756.56 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="revision" data-revision="1" data-short="1" id="dg72-tile-393" name="dg72-case">
+<summary><span class="dg72-id">393</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">R<span class="dg72-sr"> full revision only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>20</dd><dt>Last number</dt><dd>1</dd><dt>Full revision</dt><dd>20</dd><dt>Short continuation</dt><dd>20 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="last" data-revision="0" data-short="1" id="dg72-tile-443" name="dg72-case">
+<summary><span class="dg72-id">443</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">L<span class="dg72-sr"> last number only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>59</dd><dt>Last number</dt><dd>59</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>59 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="both" data-revision="1" data-short="1" id="dg72-tile-455" name="dg72-case">
+<summary><span class="dg72-id">455</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">B<span class="dg72-sr"> recovered by both</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>1920</dd><dt>Last number</dt><dd>1920</dd><dt>Full revision</dt><dd>1920</dd><dt>Short continuation</dt><dd>1920 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="both" data-revision="1" data-short="1" id="dg72-tile-523" name="dg72-case">
+<summary><span class="dg72-id">523</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">B<span class="dg72-sr"> recovered by both</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>74</dd><dt>Last number</dt><dd>74</dd><dt>Full revision</dt><dd>74</dd><dt>Short continuation</dt><dd>74 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-526" name="dg72-case">
+<summary><span class="dg72-id">526</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>21</dd><dt>Last number</dt><dd>3</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>21 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-541" name="dg72-case">
+<summary><span class="dg72-id">541</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>50</dd><dt>Last number</dt><dd>11250</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>50 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-554" name="dg72-case">
+<summary><span class="dg72-id">554</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>54</dd><dt>Last number</dt><dd>18</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>54 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-577" name="dg72-case">
+<summary><span class="dg72-id">577</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>40</dd><dt>Last number</dt><dd>50</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>50 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-672" name="dg72-case">
+<summary><span class="dg72-id">672</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>2</dd><dt>Last number</dt><dd>27</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>15 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="revision" data-revision="1" data-short="1" id="dg72-tile-702" name="dg72-case">
+<summary><span class="dg72-id">702</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">R<span class="dg72-sr"> full revision only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>2800</dd><dt>Last number</dt><dd>8800</dd><dt>Full revision</dt><dd>2800</dd><dt>Short continuation</dt><dd>2800 <span class="dg72-note">matches under the strict parser</span></dd></dl><p class="dg72-kicker">Trailing lines as recorded</p><pre aria-label="Trailing lines of task 702" class="dg72-raw" role="group" tabindex="0">ties:
+$$ 4,000 + 4,800 = 8,800 \text{ pounds} $$
+
+Now, substitute this sum back into the equation:
+$$ 11,600 = 8,800 + \text{Gary's Capacity} $$
+
+To find Gary's capacity, subtract 8,800 from 11,600:
+$$ \text{Gary's Capacity} = 11,600 - 8,800 $$
+$$ \text{Gary's</pre></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-724" name="dg72-case">
+<summary><span class="dg72-id">724</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>18</dd><dt>Last number</dt><dd>42</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>18 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-754" name="dg72-case">
+<summary><span class="dg72-id">754</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>89</dd><dt>Last number</dt><dd>6</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>107 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-777" name="dg72-case">
+<summary><span class="dg72-id">777</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>4400</dd><dt>Last number</dt><dd>2400</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>4400 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-798" name="dg72-case">
+<summary><span class="dg72-id">798</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>20</dd><dt>Last number</dt><dd>1</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>1 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="last" data-revision="0" data-short="1" id="dg72-tile-806" name="dg72-case">
+<summary><span class="dg72-id">806</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">L<span class="dg72-sr"> last number only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>70</dd><dt>Last number</dt><dd>70</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>70 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-807" name="dg72-case">
+<summary><span class="dg72-id">807</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>4</dd><dt>Last number</dt><dd>1</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>4 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-812" name="dg72-case">
+<summary><span class="dg72-id">812</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>79</dd><dt>Last number</dt><dd>16</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>79 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-814" name="dg72-case">
+<summary><span class="dg72-id">814</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>11</dd><dt>Last number</dt><dd>1</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>6.00 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="revision" data-revision="1" data-short="1" id="dg72-tile-846" name="dg72-case">
+<summary><span class="dg72-id">846</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">R<span class="dg72-sr"> full revision only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>11</dd><dt>Last number</dt><dd>120</dd><dt>Full revision</dt><dd>11</dd><dt>Short continuation</dt><dd>11 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="revision" data-revision="1" data-short="1" id="dg72-tile-855" name="dg72-case">
+<summary><span class="dg72-id">855</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">R<span class="dg72-sr"> full revision only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>13</dd><dt>Last number</dt><dd>16</dd><dt>Full revision</dt><dd>13</dd><dt>Short continuation</dt><dd>13 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-923" name="dg72-case">
+<summary><span class="dg72-id">923</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>2</dd><dt>Last number</dt><dd>27</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>4.5 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="last" data-revision="0" data-short="1" id="dg72-tile-960" name="dg72-case">
+<summary><span class="dg72-id">960</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">L<span class="dg72-sr"> last number only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>11</dd><dt>Last number</dt><dd>11</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>11 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-984" name="dg72-case">
+<summary><span class="dg72-id">984</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>342</dd><dt>Last number</dt><dd>5</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>28 <span class="dg72-note">no match</span></dd></dl><p class="dg72-kicker">Trailing lines as recorded</p><pre aria-label="Trailing lines of task 984" class="dg72-raw" role="group" tabindex="0">ep 4: Account for the plants Pat already owns.**
+Pat already owns $17$ flowers. These do not need to be purchased.
+*   Plants to buy = Total plants needed - Plants owned
+*   Plants to buy = $45 - 17 = 28$ plants.
+
+**Step 5: Calculate the total cost.**
+The cost</pre></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-991" name="dg72-case">
+<summary><span class="dg72-id">991</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>15</dd><dt>Last number</dt><dd>75</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>15 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-1009" name="dg72-case">
+<summary><span class="dg72-id">1009</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>1,875</dd><dt>Last number</dt><dd>16</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>1625 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="both" data-revision="1" data-short="1" id="dg72-tile-1027" name="dg72-case">
+<summary><span class="dg72-id">1027</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">B<span class="dg72-sr"> recovered by both</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>12</dd><dt>Last number</dt><dd>12</dd><dt>Full revision</dt><dd>12</dd><dt>Short continuation</dt><dd>12 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-1030" name="dg72-case">
+<summary><span class="dg72-id">1030</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>24</dd><dt>Last number</dt><dd>20</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>80 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="0" id="dg72-tile-1070" name="dg72-case">
+<summary><span class="dg72-id">1070</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">·<span class="dg72-sr"> not recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>18</dd><dt>Last number</dt><dd>2</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>24 <span class="dg72-note">no match</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="last" data-revision="0" data-short="1" id="dg72-tile-1084" name="dg72-case">
+<summary><span class="dg72-id">1084</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">L<span class="dg72-sr"> last number only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>20</dd><dt>Last number</dt><dd>20</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>20 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-1086" name="dg72-case">
+<summary><span class="dg72-id">1086</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>131250</dd><dt>Last number</dt><dd>67</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>131250 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-1146" name="dg72-case">
+<summary><span class="dg72-id">1146</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>16</dd><dt>Last number</dt><dd>4</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>16 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="revision" data-revision="1" data-short="1" id="dg72-tile-1158" name="dg72-case">
+<summary><span class="dg72-id">1158</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">R<span class="dg72-sr"> full revision only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>7300</dd><dt>Last number</dt><dd>4200</dd><dt>Full revision</dt><dd>7300</dd><dt>Short continuation</dt><dd>7300 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-1165" name="dg72-case">
+<summary><span class="dg72-id">1165</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>1248</dd><dt>Last number</dt><dd>0.4</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>1248 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="revision" data-revision="1" data-short="1" id="dg72-tile-1168" name="dg72-case">
+<summary><span class="dg72-id">1168</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">✓<span class="dg72-sr"> recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">R<span class="dg72-sr"> full revision only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>20</dd><dt>Last number</dt><dd>37</dd><dt>Full revision</dt><dd>20</dd><dt>Short continuation</dt><dd>20 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-1176" name="dg72-case">
+<summary><span class="dg72-id">1176</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>2</dd><dt>Last number</dt><dd>2.75</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>2 <span class="dg72-note">probe parser only</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="last" data-revision="0" data-short="1" id="dg72-tile-1181" name="dg72-case">
+<summary><span class="dg72-id">1181</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">L<span class="dg72-sr"> last number only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>20</dd><dt>Last number</dt><dd>20</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>20 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="1" data-pair="last" data-revision="0" data-short="1" id="dg72-tile-1216" name="dg72-case">
+<summary><span class="dg72-id">1216</span><span class="dg72-g dg72-g1">✓<span class="dg72-sr"> recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">L<span class="dg72-sr"> last number only</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>20</dd><dt>Last number</dt><dd>20</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>20 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details><details class="dg72-tile" data-last="0" data-pair="none" data-revision="0" data-short="1" id="dg72-tile-1264" name="dg72-case">
+<summary><span class="dg72-id">1264</span><span class="dg72-g dg72-g1">·<span class="dg72-sr"> not recovered by last number</span></span><span class="dg72-g dg72-g2">·<span class="dg72-sr"> not recovered by full revision</span></span><span class="dg72-g dg72-g3">✓<span class="dg72-sr"> recovered by short continuation</span></span><span class="dg72-g dg72-g4">–<span class="dg72-sr"> recovered by neither</span></span></summary>
+<div class="dg72-tile-body"><dl><dt>Dataset reference</dt><dd>210</dd><dt>Last number</dt><dd>4</dd><dt>Full revision</dt><dd><span class="dg72-none">nothing parsed</span></dd><dt>Short continuation</dt><dd>210 <span class="dg72-note">matches under the strict parser</span></dd></dl></div>
+</details></div>
+<p class="dg72-kicker">Figure 3 · Where last number and full revision agree</p>
+<table aria-label="Overlap between last number and full revision" class="dg72-table"><thead><tr><th scope="col">Recovered by</th><th scope="col">Cases</th></tr></thead><tbody><tr><td data-heading="Recovered by">Both</td><td data-heading="Cases">4</td></tr><tr><td data-heading="Recovered by">Last number only</td><td data-heading="Cases">6</td></tr><tr><td data-heading="Recovered by">Full revision only</td><td data-heading="Cases">6</td></tr><tr><td data-heading="Recovered by">Neither</td><td data-heading="Cases">36</td></tr></tbody></table>
+<button class="dg72-reset" type="reset">Reset the view</button>
+</form>
+<p>Four questions were matched by both. Six by the last-number rule alone, six by review alone, thirty-six by neither. Two methods with identical headline scores disagree on twelve of the 52.</p>
+<p>Three rows show what the disagreement is made of. Maria, question 336, is recovered by every method, because the finished number sits in the text. Question 702 asks for a truck's hauling capacity in pounds. The response reaches the line 11,600 minus 8,800 and stops before doing the subtraction. The last-number rule returns 8,800 pounds and is wrong. Review and continuation both return 2,800 pounds and are right. Ask for an explicit amount with no arithmetic left to the reader and the original response is ambiguous rather than correct.</p>
+<p>Question 984 asks how much money Pat will spend on flowers. The last-number rule returns 5. Open the record and look at where it found that number. It came from the heading “Step 5”. The short continuation returns 28, which the text labels as a count of plants. The dataset lists $342. You can dispute how the reference solution handles the spacing between plants and still agree that a step number is a poor estimate of the bill.</p>
+<p>This is why a match from a last-number rule cannot stand in for a person reading the answer. It is also why I would ask for the list of changed cases before approving a model replacement. If six customers get a better answer and six others lose one, the average can stay perfectly still.</p>
+<p>The last-number rule and this paired comparison were built for this essay from the stored trajectories. Neither was a preregistered arm of the study.</p>
+<h2 id="when-a-zero-is-exactly-right">When a Zero Is Exactly Right</h2>
+<p>Imagine a service that extracts an amount and writes it into a form. It must leave the field blank if the required line is missing. Should it guess which number to use? After seeing what happened to Pat’s flower bill, I would want it to stop. For this caller, the missing line is a genuine failure.</p>
+<p>Here is the same model on the same 400 GSM8K questions under both configurations of our harness, as recorded at the time.</p>
+<table>
+<thead>
+<tr>
+<th scope="col">Measured over 400 GSM8K questions</th>
+<th scope="col" style="text-align: right;">Early</th>
+<th scope="col" style="text-align: right;">Adjusted</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-heading="Measured over 400 GSM8K questions">First response with no extractable answer</td>
+<td data-heading="Early" style="text-align: right;">52</td>
+<td data-heading="Adjusted" style="text-align: right;">12</td>
+</tr>
+<tr>
+<td data-heading="Measured over 400 GSM8K questions">Correct before revision</td>
+<td data-heading="Early" style="text-align: right;">332</td>
+<td data-heading="Adjusted" style="text-align: right;">361</td>
+</tr>
+<tr>
+<td data-heading="Measured over 400 GSM8K questions">Correct after revision</td>
+<td data-heading="Early" style="text-align: right;">305</td>
+<td data-heading="Adjusted" style="text-align: right;">365</td>
+</tr>
+<tr>
+<td data-heading="Measured over 400 GSM8K questions">Questions gained by revision</td>
+<td data-heading="Early" style="text-align: right;">12</td>
+<td data-heading="Adjusted" style="text-align: right;">5</td>
+</tr>
+<tr>
+<td data-heading="Measured over 400 GSM8K questions">Questions lost by revision</td>
+<td data-heading="Early" style="text-align: right;">39</td>
+<td data-heading="Adjusted" style="text-align: right;">1</td>
+</tr>
+<tr>
+<td data-heading="Measured over 400 GSM8K questions">Net change</td>
+<td data-heading="Early" style="text-align: right;">−27</td>
+<td data-heading="Adjusted" style="text-align: right;">+4</td>
+</tr>
+</tbody>
+</table>
+<p><em>A check on the answer keys.</em> Three early reference values stopped at a thousands separator. In one case the stored value was 1 where <a href="https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl">GSM8K</a> gives 1,875. Even with the full key, our grader treated <code>1,875</code> and <code>1875</code> differently. Restoring the three source values and removing thousands separators on both sides gives 334 → 306 in the early run and 364 → 368 in the adjusted run. The recovery counts for the 52 cases stay the same.</p>
+<p>Review loses 27 points out of 400 in one run and gains four in the other. On only nine questions did the grader fail to extract the first answer in both runs. The comparison tells us that the result depends on the configuration. It cannot tell us how much of the swing came from the instructions and how much from the extra space to finish.</p>
+<p>Look closely at the 39 losses in the early run. <strong>In 36 of them a correct answer became unreadable to the grader.</strong> Just three ended with an extractable wrong value. Maria’s story runs in reverse.</p>
+<p>What if we had sent only the 52 missing answers for review? We could have made that decision without knowing any reference answers. We would have kept the other 348 first responses, including 332 correct ones, and recovered 10 more. That gives <strong>342 out of 400</strong>, compared with 305 for reviewing everything. This is a retrospective replay of stored results. We devised the rule after seeing the outcomes.</p>
+<h2 id="before-you-pay-for-more-reasoning">Before You Pay for More Reasoning</h2>
+<p>If a product team brought me the 305 and asked for a larger inference budget, I would ask to see five things first.</p>
+<figure class="decide" id="figure-4">
+<fieldset class="decide-controls" hidden="">
+<legend>Show repairs that</legend>
+<label><input checked="" name="decide-mode" type="radio" value="both"/> Both kinds</label>
+<label><input name="decide-mode" type="radio" value="fixed"/> Reuse the stored text</label>
+<label><input name="decide-mode" type="radio" value="fresh"/> Need a new generation</label>
+</fieldset>
+<table aria-label="What to check before paying for more reasoning" id="decide-table">
+<thead><tr><th scope="col">What you see</th><th scope="col">Check first</th>
+<th class="fixed" scope="col">Repair on the stored text</th>
+<th class="fresh" scope="col">Repair that needs a new generation</th></tr></thead>
+<tbody>
+<tr><td data-heading="What you see">No answer marker</td><td data-heading="Check first">Whether the parser found a marker at all, before blaming the reasoning</td>
+<td class="fixed" data-heading="Repair on the stored text">Read the stored text for an explicit amount and compare it with what the parser returned, offline</td><td class="fresh" data-heading="Repair that needs a new generation">Ask again with the answer format stated in the prompt</td></tr>
+<tr><td data-heading="What you see">Response cut off</td><td data-heading="Check first">The token budget and the stop conditions for that run</td>
+<td class="fixed" data-heading="Repair on the stored text">Rescore the stored text when the answer is already inside it</td><td class="fresh" data-heading="Repair that needs a new generation">Continue the same turn, or raise the budget and generate again</td></tr>
+<tr><td data-heading="What you see">Answer present and wrong</td><td data-heading="Check first">Whether the arithmetic failed or the question was misread</td>
+<td class="fixed" data-heading="Repair on the stored text">Nothing to recover. The text states a wrong answer</td><td class="fresh" data-heading="Repair that needs a new generation">A revision pass can change the answer in either direction</td></tr>
+<tr><td data-heading="What you see">A new version with the same total</td><td data-heading="Check first">Which items moved, in each direction</td>
+<td class="fixed" data-heading="Repair on the stored text">Pair the items by task and count gains and losses</td><td class="fresh" data-heading="Repair that needs a new generation">Nothing. Pairing uses records you already hold</td></tr>
+<tr><td data-heading="What you see">A better score, no better outcome</td><td data-heading="Check first">Whether the measured quantity matches the outcome you care about</td>
+<td class="fixed" data-heading="Repair on the stored text">Read a sample of responses against what the user asked for</td><td class="fresh" data-heading="Repair that needs a new generation">Nothing. This one is a measurement question</td></tr>
+</tbody></table>
+<figcaption>Figure 4: What to check before paying for more reasoning. Each symptom has a first check, and
+the repairs divide into those that reuse the fixed text and those that need a new generation.</figcaption>
+<p class="decide-note">Both repair columns are printed by default. Nothing here measures latency or
+spending, and a repair that changes the text can change an answer in either direction.</p>
+<p class="decide-aside"><a class="enlarge" href="figures/decision_table.svg" title="A decision table with five rows: missing answer marker, response cut off, answer present and wrong, a new version with the same total, and a better score without a better outcome. Each row separates repairs that reuse the fixed text from repairs that need a new generation.">Open figure 4 as a diagram ↗</a>
+<a download="" href="figures/decision_table.svg">Download the diagram <small>SVG ↓</small></a></p>
+</figure>
+<p>Keep the original responses and the exact configuration that produced them. Without the original text, we could never have found the two continuation answers that depended on the fallback rule.</p>
+<p>Separate the failures by kind before counting them. A missing marker, a truncation mid-derivation, a wrong number, and a correct number in an unreadable place are four defects with four different fixes.</p>
+<p>Rescore the text you already have. Changing only the parser isolates its effect on the recorded score. Generating even a short continuation creates new evidence and calls for a separate comparison.</p>
+<p>Count gains and losses separately. Look at which answers changed and who would bear the cost of each new error.</p>
+<p>Then check the recovered answers against what users do with them. A number that parses is not yet a number anyone can act on.</p>
+<p>I would take the rule that scored 342 to a fresh set of questions. Decide in advance which failures trigger review, count the additional calls, and check whether users actually complete more tasks. Keep an eye on confidently delivered wrong answers too. A policy triggered only by missing output will let every one of those through.</p>
+<p>In <a href="../sovereign-ai-benchmarks/">our first essay</a> I asked who gets to define success. In <a href="https://arxiv.org/abs/2607.07663">our survey of recursive self-improvement</a> we looked at what happens when a system uses the score to choose its next change. That is where this small grading decision starts to matter. If the feedback rewards putting an answer in the right place, the system has a reason to get better at doing that. What evidence would tell us it had also learned to solve harder problems?</p>
+<p>Maria’s shares were worth $72. I stand by the zero we gave the first response. I would also give full credit to the arithmetic. The next time someone shows me a score going up, I want to see the answers that changed.</p>
+<p><strong>What, exactly, improved?</strong></p>
+
+<section id="resources">
+<p class="kicker">Diagnostic kit / 02</p><h2>Audit a score you already have</h2>
+<p>The kit holds the paired record behind this essay: 52 unparsed cases with the answer each recovery
+method produced, 400 paired rows for the two configurations, a blank template for your own run, and a field
+guide that states the rules, the scope and what the numbers do not cover. <code>recompute.py</code> reproduces
+the GSM8K counts held in the two CSV files, offline and with no model calls. It does not cover the probe
+controls or the CommonsenseQA comparison. Prompts, internal paths and raw logs are not included.</p>
+<a class="button primary" download href="resources/ai-evaluation-diagnostic-kit.zip">Download the kit ↓ <small>ZIP</small></a>
+<div class="files">
+<a download href="resources/case_comparison.csv">Unparsed cases <small>CSV ↓</small></a>
+<a download href="resources/configuration_summary.csv">Paired configurations <small>CSV ↓</small></a>
+<a download href="resources/diagnostic_template.csv">Blank template <small>CSV ↓</small></a>
+<a download href="resources/recompute.py">Recompute script <small>PY ↓</small></a>
+<a download href="resources/README.md">Field guide <small>MD ↓</small></a>
+</div>
+</section>
+<section id="sources"><h2>Sources and further reading</h2>
+<details><summary>View all 10 sources</summary><ol type="1">
+<li><p>Mingguang Chen, Bo Qu and Licheng Wang. <a href="https://arxiv.org/abs/2608.04355">The Calibration Floor: Format Repair Can Masquerade as Self-Correction at Small-to-Mid Scale</a> (2026). Sections 4.9–4.10 describe the two configurations and the continuation probe. Section 9.1 reports their results.</p></li>
+<li><p>DeepGrounding. <a href="https://github.com/deepgrounding/calibration-floor/tree/973005c148c13a1f60d191e9cfcf9cec2c00e326/data">The Calibration Floor, archived experiments</a>. The first run is under <code>archive_prefixprompt</code>. The adjusted run and the probe records are under <code>data</code> and <code>data/probe</code>, respectively. The kit describes the additional comparisons in this essay.</p></li>
+<li><p>Karl Cobbe and colleagues. <a href="https://arxiv.org/abs/2110.14168">Training Verifiers to Solve Math Word Problems</a> (2021). The source of GSM8K, the collection of arithmetic problems used in both runs.</p></li>
+<li><p>OpenAI. <a href="https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl">GSM8K test questions and reference solutions</a>. Question numbers in the essay are zero-based indices in this file. The numerical answers follow a <code>####</code> marker.</p></li>
+<li><p>Alon Talmor, Jonathan Herzig, Nicholas Lourie and Jonathan Berant. <a href="https://arxiv.org/abs/1811.00937">CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge</a> (2019). The multiple-choice task used for the second comparison.</p></li>
+<li><p>Aman Madaan and colleagues. <a href="https://arxiv.org/abs/2303.17651">Self-Refine: Iterative Refinement with Self-Feedback</a> (2023). An example of using a model's feedback to revise its own output.</p></li>
+<li><p>Jie Huang and colleagues. <a href="https://arxiv.org/abs/2310.01798">Large Language Models Cannot Self-Correct Reasoning Yet</a> (2023). Experiments on asking models to correct reasoning without external feedback.</p></li>
+<li><p>Ryo Kamoi and colleagues. <a href="https://arxiv.org/abs/2406.01297">When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs</a> (2024). A review of the role of feedback and evaluation design.</p></li>
+<li><p>Gladys Tyen and colleagues. <a href="https://arxiv.org/abs/2311.08516">LLMs Cannot Find Reasoning Errors, but Can Correct Them Given the Error Location</a> (2023). A related distinction between finding an error and correcting it once located.</p></li>
+<li><p>Mingguang Chen, Licheng Wang and Bo Qu. <a href="https://arxiv.org/abs/2607.07663">Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops</a> (2026). The wider question of how AI systems evaluate changes to their own behavior.</p></li>
+</ol></details></section>
+<section class="related"><h3>Related work at DeepGrounding</h3>
+<a href="../sovereign-ai-benchmarks/">Research essay 01 · Sovereign AI Should Start with Sovereign Benchmarks ↗</a><a href="https://arxiv.org/abs/2110.14168">GSM8K ↗</a><a href="https://arxiv.org/abs/2608.04355">The Calibration Floor ↗</a><a href="https://arxiv.org/abs/1811.00937">CommonsenseQA ↗</a></section>
+</div></div>
+</article>
+</main>
+<footer><a href="../../index.html">DeepGrounding</a><a href="#top">Back to top ↑</a></footer>
+<dialog id="diagram" aria-label="Enlarged figure">
+  <form method="dialog"><button>Close ×</button></form>
+  <div tabindex="0"><img alt=""/></div>
+</dialog>
+<!-- shell.js holds the contents highlighting, the figure dialog and the figure 4 column filter.
+     essay.js holds the graded interactions. -->
+<script src="shell.js"></script>
+<script src="essay.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+row_id,gold_answer,answer_marker_present,response_truncated,extracted_answer,extracted_matches_gold,human_readable_answer,failure_category,intervention,intervention_kind,post_intervention_extracted,post_intervention_matches_gold,user_outcome_observed,notes
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,
+,,,,,,,,,,,,,

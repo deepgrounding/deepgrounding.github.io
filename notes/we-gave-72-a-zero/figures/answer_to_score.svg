@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="580" viewBox="0 0 900 580" role="img" aria-labelledby="flow-title flow-desc">
+<title id="flow-title">How one response becomes a recorded score</title>
+<desc id="flow-desc">A task produces one response. The same text goes two ways. In the human lane a person reads it and judges whether the answer is correct. In the program lane a program looks for the answer marker, a grader compares the extracted value with the reference value, and that grade becomes the recorded score. A deployment decision then weighs both kinds of judgment, and the user outcome is what would be observed afterwards. Four questions are attached: is the content correct, was it delivered as asked, does the score capture the first question, and did the user get what they needed.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#122633"/><stop offset="1" stop-color="#0f1822"/></linearGradient>
+  <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#79ebc5"/></marker>
+  <marker id="tip-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#94c7ff"/></marker>
+</defs>
+<rect width="900" height="580" rx="16" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#edf5fa" text-anchor="middle">
+  <g fill="#142836" stroke="#446179" stroke-width="1.4">
+    <rect x="34" y="40" width="228" height="78" rx="10"/>
+    <rect x="302" y="40" width="268" height="78" rx="10"/>
+    <rect x="302" y="160" width="268" height="100" rx="10" stroke="#94c7ff"/>
+    <rect x="610" y="160" width="256" height="100" rx="10" stroke="#94c7ff"/>
+    <rect x="302" y="300" width="268" height="100" rx="10"/>
+    <rect x="610" y="300" width="256" height="100" rx="10"/>
+    <rect x="34" y="470" width="228" height="86" rx="10" fill="#133533" stroke="#79ebc5"/>
+    <rect x="302" y="470" width="268" height="86" rx="10"/>
+    <rect x="610" y="470" width="256" height="86" rx="10"/>
+  </g>
+  <g text-anchor="start">
+    <g font-size="15" font-weight="700" letter-spacing="1.1">
+      <text x="44" y="200" fill="#94c7ff">HUMAN</text>
+      <text x="44" y="340" fill="#79ebc5">PROGRAM</text>
+    </g>
+    <g font-size="14" fill="#9aafbd">
+      <text x="44" y="222">reads the text</text>
+      <text x="44" y="362">records a score</text>
+    </g>
+  </g>
+  <g font-size="20" font-weight="700">
+    <text x="148" y="76">Task</text>
+    <text x="436" y="76">The response</text>
+    <text x="436" y="200">Reads the answer</text>
+    <text x="738" y="200">Judges the text</text>
+    <text x="436" y="340">Looks for the marker</text>
+    <text x="738" y="340">Compares with the key</text>
+    <text x="148" y="506">Recorded score</text>
+    <text x="436" y="506">Deployment decision</text>
+    <text x="738" y="506">User outcome</text>
+  </g>
+  <g font-size="16" fill="#c4d5df">
+    <text x="148" y="100">one question</text>
+    <text x="436" y="100">one text, as produced</text>
+    <text x="436" y="228">in full, wherever it sits</text>
+    <text x="738" y="228">right, incomplete, wrong</text>
+    <text x="436" y="368">extracts a value, or none</text>
+    <text x="738" y="368">one mark per item</text>
+  </g>
+  <g font-size="15" font-weight="600" fill="#9fdcc9">
+    <text x="738" y="250">Q1  Is the content correct?</text>
+    <text x="436" y="390">Q2  Was it delivered as asked?</text>
+    <text x="148" y="532">Q3  Does it capture Q1?</text>
+    <text x="738" y="532">Q4  Did the user get it?</text>
+  </g>
+  <text x="436" y="532" font-size="15" fill="#adc1ce">weighs both kinds of judgment</text>
+  <g fill="none" stroke-width="2.5">
+    <path d="M262 79H296" stroke="#79ebc5" marker-end="url(#tip)"/>
+    <path d="M470 118V154" stroke="#94c7ff" marker-end="url(#tip-blue)"/>
+    <path d="M570 210H604" stroke="#94c7ff" marker-end="url(#tip-blue)"/>
+    <path d="M400 118V127H284V294" stroke="#79ebc5" marker-end="url(#tip)"/>
+    <path d="M570 350H604" stroke="#79ebc5" marker-end="url(#tip)"/>
+    <path d="M738 400V436H148V464" stroke="#79ebc5" marker-end="url(#tip)"/>
+    <path d="M262 513H296" stroke="#79ebc5" marker-end="url(#tip)"/>
+    <path d="M570 513H604" stroke="#79ebc5" marker-end="url(#tip)"/>
+    <path d="M866 210H884V450H436V464" stroke="#94c7ff" marker-end="url(#tip-blue)"/>
+  </g>
+</g>
+</svg>

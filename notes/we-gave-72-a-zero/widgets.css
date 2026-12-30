@@ -1,0 +1,302 @@
+/* Interactive modules for Research Essay 02. Loaded after essay.css and scoped to .dg72.
+   Every reveal here is CSS only, so the modules work with scripting switched off. */
+
+.dg72 {
+  --ok: #6ee7b7;
+  --ok-ink: #0a1a18;
+  --last: #8ec5ff;
+  --rev: #f2c17a;
+  --flat: #7d93a7;
+  margin: 2.4rem 0;
+  padding: clamp(1.1rem, 3vw, 1.9rem);
+  border: 1px solid #2d5355;
+  border-radius: 1.1rem;
+  background: linear-gradient(130deg, #10282c, #121e2d);
+  font-size: 1.02rem;
+  line-height: 1.68;
+}
+.dg72 p { margin: 0 0 1rem; }
+.dg72 > :last-child { margin-bottom: 0; }
+.dg72-kicker {
+  font: 650 .78rem/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--accent);
+  margin-bottom: .9rem;
+}
+.dg72-lead { color: #cfdbe5; }
+.dg72-question { font-weight: 650; color: var(--text); margin-top: 1.5rem; }
+.dg72-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The radios stay in the layer order of the markup so each answer can be revealed by a
+   sibling selector. They remain focusable, with the focus ring drawn on the label. */
+.dg72 .dg72-pick {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.dg72-opts { display: grid; gap: .6rem; margin: 0 0 1.3rem; }
+.dg72-opt {
+  display: block;
+  padding: .8rem .95rem;
+  border: 1px solid #335160;
+  border-radius: .7rem;
+  background: #122431;
+  cursor: pointer;
+}
+.dg72-opt-text { font-weight: 620; color: var(--text); }
+.dg72-hint { display: block; font-size: .92rem; line-height: 1.5; color: var(--muted); }
+.dg72-opt:hover { border-color: var(--accent); background: #16313c; }
+.dg72 .dg72-i1:checked ~ .dg72-opts > :nth-child(1),
+.dg72 .dg72-i2:checked ~ .dg72-opts > :nth-child(2),
+.dg72 .dg72-i3:checked ~ .dg72-opts > :nth-child(3),
+.dg72 .dg72-i4:checked ~ .dg72-opts > :nth-child(4),
+.dg72 .dg72-i5:checked ~ .dg72-opts > :nth-child(5),
+.dg72 .dg72-i6:checked ~ .dg72-opts > :nth-child(6) {
+  border-color: var(--accent);
+  background: #16343a;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.dg72 .dg72-i1:focus-visible ~ .dg72-opts > :nth-child(1),
+.dg72 .dg72-i2:focus-visible ~ .dg72-opts > :nth-child(2),
+.dg72 .dg72-i3:focus-visible ~ .dg72-opts > :nth-child(3),
+.dg72 .dg72-i4:focus-visible ~ .dg72-opts > :nth-child(4),
+.dg72 .dg72-i5:focus-visible ~ .dg72-opts > :nth-child(5),
+.dg72 .dg72-i6:focus-visible ~ .dg72-opts > :nth-child(6) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Nothing is revealed before a choice, including to a screen reader. */
+.dg72-quiz .dg72-answer,
+.dg72-quiz .dg72-after { display: none; }
+.dg72-quiz .dg72-i1:checked ~ .dg72-answers .dg72-p1,
+.dg72-quiz .dg72-i2:checked ~ .dg72-answers .dg72-p2,
+.dg72-quiz .dg72-i3:checked ~ .dg72-answers .dg72-p3,
+.dg72-quiz .dg72-i4:checked ~ .dg72-answers .dg72-p4,
+.dg72-quiz .dg72-i5:checked ~ .dg72-answers .dg72-p5,
+.dg72-quiz .dg72-i6:checked ~ .dg72-answers .dg72-p6,
+.dg72-quiz .dg72-pick:checked ~ .dg72-after { display: block; }
+.dg72-answer { border-left: 2px solid var(--accent); padding: .1rem 0 .1rem 1rem; }
+.dg72-echo {
+  font: 650 .82rem/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--accent);
+  margin-bottom: .4rem;
+}
+.dg72-after { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid #355057; }
+.dg72-reset {
+  margin-top: 1.4rem;
+  padding: .55rem 1rem;
+  border: 1px solid #44707c;
+  border-radius: .6rem;
+  background: transparent;
+  color: var(--accent);
+  font: 600 .95rem/1.4 inherit;
+  cursor: pointer;
+}
+.dg72-reset:hover { background: #18323b; }
+.dg72-reset:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Verbatim excerpts. Truncation and the marker line are kept exactly as recorded. */
+.dg72-raw {
+  max-height: 20rem;
+  overflow: auto;
+  margin: 0 0 1rem;
+  padding: .9rem 1rem;
+  border: 1px solid #335160;
+  border-radius: .7rem;
+  background: #0d1a24;
+  color: #cfe0ea;
+  font: .88rem/1.65 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.dg72-raw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The surrounding article styles every disclosure. These are ours. */
+.prose .dg72 details { padding: 0; border-top: 0; margin: 0 0 1rem; }
+.prose .dg72 summary { display: block; justify-content: normal; font-weight: 600; }
+.prose .dg72 summary::after { content: none; }
+.prose .dg72 details > p:last-child { color: inherit; margin-bottom: 0; }
+.dg72-exhibit,
+.dg72-method { border: 1px solid #335160; border-radius: .7rem; background: #10202b; }
+.prose .dg72-exhibit,
+.prose .dg72-method { padding: .85rem 1rem; }
+.dg72-exhibit > summary,
+.dg72-method > summary { color: var(--accent); cursor: pointer; }
+.dg72-exhibit > summary::before,
+.dg72-method > summary::before { content: "+ "; }
+.dg72-exhibit[open] > summary::before,
+.dg72-method[open] > summary::before { content: "− "; }
+.dg72-exhibit[open] > summary,
+.dg72-method[open] > summary { margin-bottom: .85rem; }
+.dg72-method p:last-child { margin-bottom: 0; }
+
+.dg72 .dg72-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.2rem;
+  font-size: .98rem;
+  font-variant-numeric: tabular-nums;
+}
+.dg72 .dg72-table th,
+.dg72 .dg72-table td { padding: .6rem .7rem; border-bottom: 1px solid #2e3b47; text-align: left; }
+.dg72 .dg72-table th { color: var(--accent); background: #132a30; }
+
+/* Recovery counts. The bar is decorative, the number is the record. */
+.dg72-bars { display: grid; gap: .85rem; margin-bottom: 1.2rem; }
+.dg72-bar { display: grid; grid-template-columns: 11rem 1fr auto; align-items: center; gap: .5rem .9rem; }
+.dg72-bar-label { font-weight: 620; color: var(--text); }
+.dg72-bar-track { height: .85rem; border-radius: .5rem; background: #13242f; border: 1px solid #2c4654; }
+.dg72-bar-fill { display: block; height: 100%; border-radius: .5rem; background: var(--ok); }
+.dg72-bar-value { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 650; }
+.dg72-bar-note { grid-column: 2 / -1; font-size: .89rem; line-height: 1.5; color: var(--muted); }
+
+/* The paired audit. Positions never change, only the view over them. */
+.dg72-views { grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); }
+.dg72-views .dg72-opt { text-align: center; font-weight: 620; color: var(--text); }
+.dg72-counts { min-height: 3.4rem; }
+.dg72-cases .dg72-count,
+.dg72-cases .dg72-key,
+.dg72-cases .dg72-g { display: none; }
+.dg72-cases .dg72-i1:checked ~ .dg72-counts .dg72-n1,
+.dg72-cases .dg72-i2:checked ~ .dg72-counts .dg72-n2,
+.dg72-cases .dg72-i3:checked ~ .dg72-counts .dg72-n3,
+.dg72-cases .dg72-i4:checked ~ .dg72-counts .dg72-n4 { display: block; }
+.dg72-cases .dg72-i1:checked ~ .dg72-grid .dg72-g1,
+.dg72-cases .dg72-i2:checked ~ .dg72-grid .dg72-g2,
+.dg72-cases .dg72-i3:checked ~ .dg72-grid .dg72-g3,
+.dg72-cases .dg72-i4:checked ~ .dg72-grid .dg72-g4 { display: inline; }
+.dg72-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; font-size: .92rem; color: var(--muted); }
+.dg72-cases .dg72-i1:checked ~ .dg72-legend .dg72-k1,
+.dg72-cases .dg72-i1:checked ~ .dg72-legend .dg72-k2,
+.dg72-cases .dg72-i2:checked ~ .dg72-legend .dg72-k1,
+.dg72-cases .dg72-i2:checked ~ .dg72-legend .dg72-k2,
+.dg72-cases .dg72-i3:checked ~ .dg72-legend .dg72-k1,
+.dg72-cases .dg72-i3:checked ~ .dg72-legend .dg72-k2,
+.dg72-cases .dg72-i4:checked ~ .dg72-legend .dg72-k3,
+.dg72-cases .dg72-i4:checked ~ .dg72-legend .dg72-k4,
+.dg72-cases .dg72-i4:checked ~ .dg72-legend .dg72-k5,
+.dg72-cases .dg72-i4:checked ~ .dg72-legend .dg72-k6 { display: inline; }
+.dg72-legend b { color: var(--text); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+.dg72-shortcuts { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem .7rem; font-size: .94rem; color: var(--muted); }
+.prose .dg72-jump {
+  padding: .25rem .6rem;
+  border: 1px solid #44707c;
+  border-radius: .5rem;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 620;
+}
+.prose .dg72-jump:hover { background: #18323b; }
+.dg72-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr));
+  gap: .4rem;
+  margin: 1.2rem 0 1.6rem;
+}
+.prose .dg72-grid details { margin: 0; }
+.prose .dg72-grid summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: .18rem;
+  padding: .45rem .2rem;
+  border: 1px solid #335160;
+  border-radius: .55rem;
+  background: #122431;
+  font: 620 .92rem/1.3 ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: #cfdbe5;
+  text-align: center;
+  cursor: pointer;
+}
+.prose .dg72-grid summary:hover { border-color: var(--accent); }
+.dg72-grid summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dg72-tile[open] { grid-column: 1 / -1; }
+.dg72-tile[open] > summary { justify-content: flex-start; padding-left: .7rem; }
+.dg72-tile-body {
+  margin-top: .5rem;
+  padding: .9rem 1rem;
+  border: 1px solid #355057;
+  border-radius: .7rem;
+  background: #10202b;
+  font-size: .97rem;
+}
+.dg72-tile-body dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .9rem; margin: 0 0 .2rem; }
+.dg72-tile-body dt { color: var(--accent); font-weight: 620; }
+.dg72-tile-body dd { margin: 0; font-variant-numeric: tabular-nums; color: var(--text); }
+.dg72-none, .dg72-note { color: var(--muted); font-variant-numeric: normal; }
+.dg72-note { font-size: .9rem; }
+.dg72-tile-body .dg72-kicker { margin: .9rem 0 .5rem; }
+
+/* State is carried by a letter or a mark as well as a colour. */
+.dg72-cases .dg72-i1:checked ~ .dg72-grid .dg72-tile[data-last="1"] > summary,
+.dg72-cases .dg72-i2:checked ~ .dg72-grid .dg72-tile[data-revision="1"] > summary,
+.dg72-cases .dg72-i3:checked ~ .dg72-grid .dg72-tile[data-short="1"] > summary,
+.dg72-cases .dg72-i4:checked ~ .dg72-grid .dg72-tile[data-pair="both"] > summary {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: var(--ok-ink);
+}
+.dg72-cases .dg72-i4:checked ~ .dg72-grid .dg72-tile[data-pair="last"] > summary {
+  background: var(--last);
+  border-color: var(--last);
+  color: var(--ok-ink);
+}
+.dg72-cases .dg72-i4:checked ~ .dg72-grid .dg72-tile[data-pair="revision"] > summary {
+  background: var(--rev);
+  border-color: var(--rev);
+  color: var(--ok-ink);
+}
+.dg72-legend .dg72-k3 b { color: var(--ok); }
+.dg72-legend .dg72-k4 b { color: var(--last); }
+.dg72-legend .dg72-k5 b { color: var(--rev); }
+.dg72-legend .dg72-k6 b { color: var(--flat); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dg72-opt, .dg72-grid summary, .dg72-reset, .dg72-jump { transition: background .15s ease, border-color .15s ease; }
+}
+@media (max-width: 670px) {
+  .dg72 { margin-inline: -.3rem; font-size: .99rem; }
+  .dg72-bar { grid-template-columns: 1fr auto; }
+  .dg72-bar-track { grid-column: 1 / -1; }
+  .dg72-grid { grid-template-columns: repeat(auto-fill, minmax(2.7rem, 1fr)); gap: .3rem; }
+  .dg72-tile-body dl { grid-template-columns: 1fr; gap: .1rem .6rem; }
+  .dg72-tile-body dd { margin-bottom: .45rem; }
+  .dg72-raw { font-size: .83rem; padding: .7rem .75rem; }
+  /* The article switches tables to a block layout on narrow screens. Ours follow. */
+  .dg72 .dg72-table tr { padding: .7rem .9rem; }
+  .dg72 .dg72-table td { padding: .35rem 0; }
+}
+@media (max-width: 380px) {
+  .dg72 { padding: .9rem .8rem; }
+  .dg72-views { grid-template-columns: 1fr; }
+  .dg72-grid { grid-template-columns: repeat(auto-fill, minmax(2.5rem, 1fr)); }
+  .prose .dg72-grid summary { font-size: .85rem; padding: .4rem .1rem; }
+}
+@media print {
+  /* On paper the modules are complete, with every answer and every record shown. */
+  .dg72 { break-inside: avoid; border: 1px solid #999; background: none; }
+  .dg72-quiz .dg72-answer,
+  .dg72-quiz .dg72-after,
+  .dg72-cases .dg72-count,
+  .dg72-cases .dg72-key,
+  .dg72-cases .dg72-g { display: block; }
+  .dg72-reset, .dg72-shortcuts { display: none; }
+  .dg72-raw { max-height: none; }
+  .dg72-grid { grid-template-columns: repeat(6, 1fr); }
+}

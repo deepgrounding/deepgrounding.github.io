@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" role="img" aria-labelledby="mark-title">
+<title id="mark-title">A correct amount of 72 dollars, a recorded score of zero, and the same answer scored one after it is recovered</title>
+<defs>
+  <radialGradient id="mark-glow"><stop stop-color="#2ba898" stop-opacity=".22"/><stop offset="1" stop-color="#2b7eaa" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mark-card" x2=".8" y2="1"><stop stop-color="#16303a"/><stop offset="1" stop-color="#101d2a"/></linearGradient>
+  <marker id="mark-tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#6ee7b7"/></marker>
+</defs>
+<ellipse cx="180" cy="150" rx="178" ry="146" fill="url(#mark-glow)"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+  <g fill="url(#mark-card)" stroke="#3f6a76" stroke-width="1.6">
+    <rect x="18" y="26" width="324" height="74" rx="14"/>
+    <rect x="18" y="113" width="324" height="74" rx="14"/>
+    <rect x="18" y="200" width="324" height="74" rx="14" stroke="#6ee7b7"/>
+  </g>
+  <g font-size="38" font-weight="700" fill="#edf5fa">
+    <text x="92" y="76">$72</text>
+    <text x="92" y="163">0</text>
+    <text x="92" y="250" fill="#6ee7b7">1</text>
+  </g>
+  <g font-size="15" fill="#bdd2da" text-anchor="start">
+    <text x="156" y="60">the answer</text>
+    <text x="156" y="82">checked two ways</text>
+    <text x="156" y="147">the score</text>
+    <text x="156" y="169">on first pass</text>
+    <text x="156" y="234">the score</text>
+    <text x="156" y="256">after review</text>
+  </g>
+  <g fill="none" stroke="#6ee7b7" stroke-width="2.2" opacity=".85">
+    <path d="M92 104V107" marker-end="url(#mark-tip)"/>
+    <path d="M92 191V194" marker-end="url(#mark-tip)"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="decide-title decide-desc">
+<title id="decide-title">What to check before paying for more reasoning</title>
+<desc id="decide-desc">A table of five symptoms. No answer marker: check whether the parser found one, read the stored text for an explicit amount and compare it with what the parser returned, or restate the answer format and ask again. Response cut off: check the token budget, rescore the stored text when the answer is already in it, or continue the turn. Answer present and wrong: check arithmetic against reading of the question, nothing can be recovered from the text, and a revision pass may change the answer in either direction. A new version with the same total: check which items moved, pair them and count gains and losses, no new generation needed. A better score with no better outcome: check whether the measured quantity matches the outcome, read a sample of responses, no new generation needed.</desc>
+<defs>
+  <linearGradient id="bg2" x2="1" y2="1"><stop stop-color="#122633"/><stop offset="1" stop-color="#0f1822"/></linearGradient>
+</defs>
+<rect width="900" height="600" rx="16" fill="url(#bg2)"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#edf5fa">
+  <rect x="26" y="34" width="848" height="58" rx="8" fill="#132a30"/>
+  <g font-size="15" font-weight="700" letter-spacing="1.1" fill="#79ebc5">
+    <text x="44" y="69">WHAT YOU SEE</text>
+    <text x="268" y="69">CHECK FIRST</text>
+    <text x="520" y="69">FIXED TEXT</text>
+    <text x="714" y="69">NEW GENERATION</text>
+  </g>
+  <g stroke="#2e3b47" stroke-width="1.2">
+    <path d="M26 92H874M26 186H874M26 280H874M26 374H874M26 468H874M26 562H874"/>
+    <path d="M256 92V562M508 92V562M702 92V562" stroke="#243441"/>
+  </g>
+  <g font-size="17" font-weight="700">
+    <text x="44" y="127">No answer marker</text>
+    <text x="44" y="221">Response cut off</text>
+    <text x="44" y="315">Answer present,</text>
+    <text x="44" y="337">and wrong</text>
+    <text x="44" y="409">Same total,</text>
+    <text x="44" y="431">new version</text>
+    <text x="44" y="503">Better score,</text>
+    <text x="44" y="525">same outcome</text>
+  </g>
+  <g font-size="16" fill="#c4d5df">
+    <text x="268" y="127">Did the parser find one?</text>
+    <text x="268" y="221">Token budget and stop rules</text>
+    <text x="268" y="315">Arithmetic, or the reading</text>
+    <text x="268" y="337">of the question?</text>
+    <text x="268" y="409">Which items moved,</text>
+    <text x="268" y="431">in each direction?</text>
+    <text x="268" y="503">Does the measure match</text>
+    <text x="268" y="525">the outcome?</text>
+  </g>
+  <g font-size="16" fill="#a8dbd9">
+    <text x="520" y="127">Read the text for an</text>
+    <text x="520" y="149">explicit amount, then</text>
+    <text x="520" y="171">compare the parser</text>
+    <text x="520" y="221">Rescore if the answer</text>
+    <text x="520" y="243">is already there</text>
+    <text x="520" y="315">Nothing. The text</text>
+    <text x="520" y="337">states a wrong answer</text>
+    <text x="520" y="409">Pair the items, count</text>
+    <text x="520" y="431">gains and losses</text>
+    <text x="520" y="503">Read a sample against</text>
+    <text x="520" y="525">the request</text>
+  </g>
+  <g font-size="16" fill="#9ec4e8">
+    <text x="714" y="127">State the format,</text>
+    <text x="714" y="149">ask again</text>
+    <text x="714" y="221">Continue the turn,</text>
+    <text x="714" y="243">or raise the budget</text>
+    <text x="714" y="315">Revision may flip</text>
+    <text x="714" y="337">it either way</text>
+    <text x="714" y="409">Not needed</text>
+    <text x="714" y="503">Not needed</text>
+  </g>
+  <text x="44" y="588" font-size="15" fill="#adc1ce">Nothing in this table measures latency or spending.</text>
+</g>
+</svg>
